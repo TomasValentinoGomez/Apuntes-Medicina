@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glucocorticoides — Terapéutica</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  :root {
+    --bg: #0f1117;
+    --surface: #181c27;
+    --surface2: #1e2333;
+    --border: #2a3050;
+    --accent: #e8a44a;
+    --accent2: #5bc4a0;
+    --accent3: #e05a5a;
+    --accent4: #7b9ee8;
+    --text: #d8dce8;
+    --text-muted: #7a8099;
+    --text-bright: #f0f3ff;
+    --glow: rgba(232, 164, 74, 0.15);
+  }
+  .light-mode {
+    --bg: #f5f2eb;
+    --surface: #ffffff;
+    --surface2: #edeae0;
+    --border: #d0c9b8;
+    --accent: #c17b1a;
+    --accent2: #2a8f6e;
+    --accent3: #c03838;
+    --accent4: #3a62b8;
+    --text: #2a2520;
+    --text-muted: #7a6f60;
+    --text-bright: #1a1510;
+    --glow: rgba(193, 123, 26, 0.1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Source Serif 4', serif;
+    font-size: 16px;
+    line-height: 1.7;
+    transition: background 0.3s, color 0.3s;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #0a0d16 0%, #151c30 50%, #0f1117 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 3rem 2rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .light-mode header {
+    background: linear-gradient(135deg, #e8dfc8 0%, #f5efe0 50%, #ede5cc 100%);
+  }
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(232,164,74,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .badge {
+    display: inline-block;
+    background: var(--accent);
+    color: #0f1117;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.25rem 0.8rem;
+    border-radius: 2px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 900;
+    color: var(--text-bright);
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+  }
+  .subtitle {
+    color: var(--text-muted);
+    font-size: 1rem;
+    font-style: italic;
+    margin-bottom: 1.5rem;
+  }
+  .theme-btn {
+    position: fixed; top: 1rem; right: 1rem; z-index: 999;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    transition: all 0.2s;
+  }
+  .theme-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* NAV */
+  nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0.75rem 2rem;
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    position: sticky; top: 0; z-index: 100;
+  }
+  nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  nav a:hover { color: var(--accent); border-color: var(--accent); background: var(--glow); }
+
+  /* MAIN */
+  main { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+  /* SECTIONS */
+  section { margin-bottom: 3.5rem; }
+  .section-header {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-icon {
+    width: 38px; height: 38px;
+    background: var(--glow);
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
+    color: var(--text-bright);
+    font-weight: 700;
+  }
+  h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--accent);
+    margin: 1.5rem 0 0.75rem;
+  }
+  h4 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--accent2);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 1rem 0 0.4rem;
+  }
+  p { margin-bottom: 0.85rem; }
+
+  /* CARDS */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1rem;
+    transition: border-color 0.2s;
+  }
+  .card:hover { border-color: var(--accent); }
+  .card-accent { border-left: 3px solid var(--accent); }
+  .card-green { border-left: 3px solid var(--accent2); }
+  .card-red { border-left: 3px solid var(--accent3); }
+  .card-blue { border-left: 3px solid var(--accent4); }
+
+  /* HIGHLIGHT BOX */
+  .highlight {
+    background: var(--glow);
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+  }
+  .highlight.green { background: rgba(91,196,160,0.08); border-color: var(--accent2); }
+  .highlight.red { background: rgba(224,90,90,0.08); border-color: var(--accent3); }
+  .highlight.blue { background: rgba(123,158,232,0.08); border-color: var(--accent4); }
+
+  /* ANALOGY BOX */
+  .analogy {
+    background: var(--surface2);
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 0.75rem 0;
+    font-style: italic;
+    color: var(--text-muted);
+  }
+  .analogy::before { content: '🧠 Analogía: '; font-style: normal; color: var(--accent); font-weight: 600; }
+
+  /* TABLE */
+  .table-wrap { overflow-x: auto; margin: 1rem 0; border-radius: 8px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  th {
+    background: var(--surface2);
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.75rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  td { padding: 0.7rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--glow); }
+  .bold-td { font-weight: 600; color: var(--text-bright); }
+
+  /* LISTS */
+  ul, ol { padding-left: 1.5rem; margin-bottom: 0.85rem; }
+  li { margin-bottom: 0.4rem; }
+  li::marker { color: var(--accent); }
+
+  /* CODE / MONO */
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82em;
+    background: var(--surface2);
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+    color: var(--accent2);
+  }
+
+  /* TAGS */
+  .tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 3px;
+    margin: 0.1rem;
+  }
+  .tag-orange { background: rgba(232,164,74,0.15); color: var(--accent); border: 1px solid var(--accent); }
+  .tag-green { background: rgba(91,196,160,0.15); color: var(--accent2); border: 1px solid var(--accent2); }
+  .tag-red { background: rgba(224,90,90,0.15); color: var(--accent3); border: 1px solid var(--accent3); }
+
+  /* GRID */
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+
+  /* FLASHCARDS */
+  .fc-controls {
+    display: flex; gap: 0.75rem; flex-wrap: wrap;
+    align-items: center; margin-bottom: 1.5rem;
+  }
+  .fc-btn {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.5rem 1.1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    transition: all 0.2s;
+  }
+  .fc-btn:hover, .fc-btn.active { background: var(--accent); color: #0f1117; border-color: var(--accent); }
+  .fc-counter {
+    margin-left: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+  .flashcard-area {
+    display: flex; justify-content: center;
+    perspective: 1000px;
+    margin-bottom: 1.5rem;
+  }
+  .flashcard {
+    width: 100%; max-width: 640px;
+    min-height: 220px;
+    position: relative;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform 0.55s cubic-bezier(0.4,0,0.2,1);
+  }
+  .flashcard.flipped { transform: rotateY(180deg); }
+  .fc-face {
+    position: absolute; inset: 0;
+    backface-visibility: hidden;
+    border-radius: 12px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 2rem;
+    text-align: center;
+  }
+  .fc-front {
+    background: var(--surface);
+    border: 1px solid var(--accent);
+    box-shadow: 0 0 30px rgba(232,164,74,0.08);
+  }
+  .fc-back {
+    background: var(--surface2);
+    border: 1px solid var(--accent2);
+    transform: rotateY(180deg);
+  }
+  .fc-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+  }
+  .fc-question {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--text-bright);
+    line-height: 1.4;
+  }
+  .fc-answer {
+    font-size: 0.95rem;
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .fc-hint { font-size: 0.75rem; color: var(--text-muted); margin-top: 1rem; }
+  .fc-nav { display: flex; gap: 1rem; justify-content: center; }
+  .fc-nav button {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.6rem 1.5rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    transition: all 0.2s;
+  }
+  .fc-nav button:hover { border-color: var(--accent); color: var(--accent); }
+  .fc-progress {
+    background: var(--surface2);
+    border-radius: 4px;
+    height: 4px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+  }
+  .fc-progress-bar {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 4px;
+    transition: width 0.3s;
+  }
+
+  /* MCQ */
+  .mcq-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .mcq-question {
+    font-size: 1rem;
+    color: var(--text-bright);
+    margin-bottom: 1rem;
+    font-weight: 600;
+  }
+  .mcq-options { display: flex; flex-direction: column; gap: 0.5rem; }
+  .mcq-opt {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.6rem 1rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    text-align: left;
+  }
+  .mcq-opt:hover { border-color: var(--accent4); color: var(--accent4); }
+  .mcq-opt.correct { background: rgba(91,196,160,0.15); border-color: var(--accent2); color: var(--accent2); }
+  .mcq-opt.wrong { background: rgba(224,90,90,0.1); border-color: var(--accent3); color: var(--accent3); }
+  .mcq-explanation {
+    display: none;
+    margin-top: 1rem;
+    padding: 0.75rem 1rem;
+    background: var(--glow);
+    border-radius: 6px;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+
+  /* EQUIVALENCIAS */
+  .equiv-bar {
+    display: flex; align-items: center; gap: 0.75rem; margin: 0.4rem 0;
+  }
+  .equiv-name {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    width: 140px; flex-shrink: 0;
+    color: var(--text-bright);
+  }
+  .equiv-track { flex: 1; background: var(--surface2); border-radius: 3px; height: 12px; overflow: hidden; }
+  .equiv-fill { height: 100%; border-radius: 3px; background: var(--accent); }
+  .equiv-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem; width: 40px; text-align: right;
+    color: var(--text-muted);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    nav a { font-size: 0.65rem; padding: 0.25rem 0.5rem; }
+    h1 { font-size: 2rem; }
+    .equiv-name { width: 100px; }
+  }
+
+  /* SCROLL REVEAL */
+  section { opacity: 0; transform: translateY(18px); transition: opacity 0.5s, transform 0.5s; }
+  section.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<button class="theme-btn" onclick="toggleTheme()">☀ / ☾</button>
+
+<header>
+  <div class="badge">Terapéutica · Farmacología</div>
+  <h1>Glucocorticoides</h1>
+  <p class="subtitle">Mecanismo · Clasificación · Clínica · Efectos Adversos · Casos Especiales · Flashcards</p>
+</header>
+
+<nav>
+  <a href="#mecanismo">⚙ Mecanismo</a>
+  <a href="#clasificacion">📊 Clasificación</a>
+  <a href="#farmacocinetica">💊 Farmacocinética</a>
+  <a href="#indicaciones">✅ Indicaciones</a>
+  <a href="#contraindicaciones">🚫 Contraindicaciones</a>
+  <a href="#adversos">⚠ Adversos</a>
+  <a href="#interacciones">🔗 Interacciones</a>
+  <a href="#especiales">🤰 Casos Especiales</a>
+  <a href="#flashcards">🃏 Flashcards</a>
+</nav>
+
+<main>
+
+<!-- ═══════════════════════════ MECANISMO ═══════════════════════════ -->
+<section id="mecanismo">
+  <div class="section-header">
+    <div class="section-icon">⚙</div>
+    <h2>Mecanismo de Acción</h2>
+  </div>
+
+  <div class="analogy">
+    Imaginate que los glucocorticoides son el "jefe de seguridad" del cuerpo: entran a la célula, van directo a la oficina del núcleo, abren el armario del ADN y apagan las alarmas de inflamación. Pero si el jefe está siempre encendido, termina apagando también cosas que eran necesarias.
+  </div>
+
+  <h3>Mecanismo Genómico (principal, lento)</h3>
+  <div class="card card-accent">
+    <ol>
+      <li>El GC (liposoluble) <strong>difunde libremente</strong> a través de la membrana celular.</li>
+      <li>Se une al <strong>Receptor de Glucocorticoides (GR)</strong> citosólico (normalmente bloqueado por proteínas de choque térmico, las Hsp90).</li>
+      <li>La unión GC–GR desplaza las Hsp90 → el complejo se <strong>dimeriza</strong> y entra al núcleo.</li>
+      <li>En el núcleo actúa sobre <strong>Elementos de Respuesta a Glucocorticoides (GRE)</strong> del ADN:
+        <ul>
+          <li>↑ Transactivación: activa genes antiinflamatorios (IκB, lipocortina/anexina A1, IL-10).</li>
+          <li>↓ Transrepresión: inhibe NF-κB y AP-1 → menos IL-1, IL-6, TNF-α, COX-2, fosfolipasa A2.</li>
+        </ul>
+      </li>
+    </ol>
+    <p style="margin-top:0.75rem;"><strong>Latencia:</strong> 30 min – horas. Por eso los efectos antiinflamatorios no son inmediatos.</p>
+  </div>
+
+  <h3>Mecanismo No Genómico (rápido)</h3>
+  <div class="card card-blue">
+    <p>Se produce en segundos-minutos. Los GC a altas dosis interactúan con <strong>membranas lipídicas y receptores de membrana</strong>, inhibiendo directamente señales inflamatorias. Es la base del efecto rápido en el shock anafiláctico o edema cerebral.</p>
+  </div>
+
+  <h3>Efectos Resultantes</h3>
+  <div class="grid2">
+    <div class="card card-green">
+      <h4>Antiinflamatorio</h4>
+      <ul>
+        <li>↓ Fosfolipasa A2 → ↓ síntesis de eicosanoides (PG, LT, PAF)</li>
+        <li>↓ COX-2 inducible</li>
+        <li>↓ Citocinas proinflamatorias (IL-1, IL-2, IL-6, TNF-α)</li>
+        <li>↓ Migración y actividad de neutrófilos y macrófagos</li>
+        <li>↓ Permeabilidad vascular</li>
+      </ul>
+    </div>
+    <div class="card card-red">
+      <h4>Inmunosupresor</h4>
+      <ul>
+        <li>↓ Proliferación linfocitos T y B</li>
+        <li>Apoptosis de linfocitos</li>
+        <li>↓ Producción de anticuerpos</li>
+        <li>↓ Actividad NK</li>
+        <li>Redistribución linfocitaria (salen de la sangre hacia tejidos)</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Efectos Metabólicos</h3>
+  <div class="card">
+    <div class="grid2">
+      <div>
+        <h4>Metabolismo HC</h4>
+        <ul>
+          <li>↑ Gluconeogénesis hepática</li>
+          <li>↓ Captación periférica de glucosa (antagonismo a insulina)</li>
+          <li>→ Hiperglucemia / diabetes esteroídea</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Metabolismo proteico</h4>
+        <ul>
+          <li>↑ Catabolismo proteico muscular</li>
+          <li>→ Miopatía, osteoporosis (↓ matriz ósea)</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Metabolismo lipídico</h4>
+        <ul>
+          <li>↑ Lipolisis en extremidades</li>
+          <li>↑ Lipogénesis central</li>
+          <li>→ Redistribución grasa: "jiba de búfalo", "cara de luna llena"</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Electrolítico (mineralocorticoide)</h4>
+        <ul>
+          <li>Retención Na⁺/agua, pérdida K⁺ (sobre todo con dosis altas de cortisol/hidrocortisona)</li>
+          <li>→ Edema, HTA, hipokalemia</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ CLASIFICACION ═══════════════════════════ -->
+<section id="clasificacion">
+  <div class="section-header">
+    <div class="section-icon">📊</div>
+    <h2>Clasificación y Potencia</h2>
+  </div>
+
+  <p>Los GC se clasifican por <strong>potencia antiinflamatoria</strong>, <strong>actividad mineralocorticoide</strong>, <strong>duración de acción</strong> y <strong>vía de administración</strong>.</p>
+
+  <h3>Tabla comparativa principal</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Fármaco</th>
+          <th>Pot. Antiinfl.</th>
+          <th>Act. Mineraloc.</th>
+          <th>Duración</th>
+          <th>Dosis equiv.</th>
+          <th>Usos típicos</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="bold-td">Cortisol (hidrocortisona)</td>
+          <td>1 (referencia)</td>
+          <td>Alta (1)</td>
+          <td>Corta (8–12h)</td>
+          <td>20 mg</td>
+          <td>Insuficiencia suprarrenal, anafilaxia, shock</td>
+        </tr>
+        <tr>
+          <td class="bold-td">Cortisona</td>
+          <td>0.8</td>
+          <td>Alta</td>
+          <td>Corta (8–12h)</td>
+          <td>25 mg</td>
+          <td>Terapia sustitutiva (oral), prodroga</td>
+        </tr>
+        <tr>
+          <td class="bold-td">Prednisona</td>
+          <td>4</td>
+          <td>Baja (0.8)</td>
+          <td>Intermedia (12–36h)</td>
+          <td>5 mg</td>
+          <td>Enf. autoinmunes, trasplante, asma</td>
+        </tr>
+        <tr>
+          <td class="bold-td">Prednisolona</td>
+          <td>4</td>
+          <td>Baja (0.8)</td>
+          <td>Intermedia (12–36h)</td>
+          <td>5 mg</td>
+          <td>Igual que prednisona; preferida en hepatopatía</td>
+        </tr>
+        <tr>
+          <td class="bold-td">Metilprednisolona</td>
+          <td>5</td>
+          <td>Mínima</td>
+          <td>Intermedia (12–36h)</td>
+          <td>4 mg</td>
+          <td>Brotes agudos, pulsos IV, trasplante</td>
+        </tr>
+        <tr>
+          <td class="bold-td">Triamcinolona</td>
+          <td>5</td>
+          <td>Nula</td>
+          <td>Intermedia</td>
+          <td>4 mg</td>
+          <td>Infiltraciones articulares, dermatología</td>
+        </tr>
+        <tr>
+          <td class="bold-td">Betametasona</td>
+          <td>25–30</td>
+          <td>Nula</td>
+          <td>Larga (36–54h)</td>
+          <td>0.6 mg</td>
+          <td>Maduración pulmonar fetal, dermatología</td>
+        </tr>
+        <tr>
+          <td class="bold-td">Dexametasona</td>
+          <td>25–30</td>
+          <td>Nula</td>
+          <td>Larga (36–54h)</td>
+          <td>0.75 mg</td>
+          <td>Edema cerebral, meningitis, COVID-19, antieméticos</td>
+        </tr>
+        <tr>
+          <td class="bold-td">Fludrocortisona</td>
+          <td>10</td>
+          <td>Muy alta (125)</td>
+          <td>Intermedia</td>
+          <td>—</td>
+          <td>Solo como mineralocorticoide (Addison)</td>
+        </tr>
+        <tr>
+          <td class="bold-td">Beclometasona</td>
+          <td>~500 (tópica)</td>
+          <td>Nula</td>
+          <td>—</td>
+          <td>—</td>
+          <td>Asma (inhalada), rinitis</td>
+        </tr>
+        <tr>
+          <td class="bold-td">Budesonida</td>
+          <td>~200 (tópica)</td>
+          <td>Nula</td>
+          <td>—</td>
+          <td>—</td>
+          <td>Asma, EII (oral/enema), rinitis</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="analogy">
+    La potencia antiinflamatoria es como la "fuerza" del golpe. La actividad mineralocorticoide es el "daño colateral" en el riñón. La dexametasona y betametasona son como francotiradores: muy potentes y sin daño colateral renal. La hidrocortisona es como un mazo: funciona pero te rompe todo al lado.
+  </div>
+
+  <h3>Escala de Potencia Antiinflamatoria (relativa al cortisol)</h3>
+  <div class="card">
+    <div class="equiv-bar"><span class="equiv-name">Cortisol</span><div class="equiv-track"><div class="equiv-fill" style="width:3.3%;background:var(--accent4)"></div></div><span class="equiv-val">×1</span></div>
+    <div class="equiv-bar"><span class="equiv-name">Prednisona</span><div class="equiv-track"><div class="equiv-fill" style="width:13%;background:var(--accent)"></div></div><span class="equiv-val">×4</span></div>
+    <div class="equiv-bar"><span class="equiv-name">Metilprednisolona</span><div class="equiv-track"><div class="equiv-fill" style="width:16.7%;background:var(--accent)"></div></div><span class="equiv-val">×5</span></div>
+    <div class="equiv-bar"><span class="equiv-name">Triamcinolona</span><div class="equiv-track"><div class="equiv-fill" style="width:16.7%;background:var(--accent)"></div></div><span class="equiv-val">×5</span></div>
+    <div class="equiv-bar"><span class="equiv-name">Betametasona</span><div class="equiv-track"><div class="equiv-fill" style="width:90%;background:var(--accent2)"></div></div><span class="equiv-val">×25–30</span></div>
+    <div class="equiv-bar"><span class="equiv-name">Dexametasona</span><div class="equiv-track"><div class="equiv-fill" style="width:100%;background:var(--accent2)"></div></div><span class="equiv-val">×25–30</span></div>
+  </div>
+
+  <h3>Por Vía de Administración</h3>
+  <div class="grid2">
+    <div class="card card-accent">
+      <h4>Oral</h4>
+      <p>Prednisona, Prednisolona, Dexametasona, Metilprednisolona. Uso crónico.</p>
+    </div>
+    <div class="card card-blue">
+      <h4>Intravenoso</h4>
+      <p>Hidrocortisona, Metilprednisolona (succinato). Uso agudo/intensivo.</p>
+    </div>
+    <div class="card card-green">
+      <h4>Inhalado</h4>
+      <p>Beclometasona, Budesonida, Fluticasona, Ciclesonida. Asma/EPOC crónico.</p>
+    </div>
+    <div class="card">
+      <h4>Tópico / Intraarticular</h4>
+      <p>Triamcinolona, Betametasona, Hidrocortisona crema. Dermatología, reumatología.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ FARMACOCINETICA ═══════════════════════════ -->
+<section id="farmacocinetica">
+  <div class="section-header">
+    <div class="section-icon">💊</div>
+    <h2>Farmacocinética</h2>
+  </div>
+
+  <h3>Absorción</h3>
+  <div class="card card-accent">
+    <ul>
+      <li><strong>Oral:</strong> Buena absorción. Prednisona y cortisona son <strong>prodrogas</strong> → se convierten en el hígado a prednisolona e hidrocortisona (activas). En <strong>hepatopatía grave</strong> usar directamente prednisolona o hidrocortisona.</li>
+      <li><strong>Inhalada:</strong> Acción local, mínima absorción sistémica con los modernos (budesonida, fluticasona). Reduce efectos adversos sistémicos enormemente.</li>
+      <li><strong>Tópica:</strong> Absorción variable según potencia del preparado y zona de aplicación (cara absorbe más que palmas).</li>
+    </ul>
+  </div>
+
+  <h3>Distribución</h3>
+  <div class="card">
+    <ul>
+      <li>Se unen en plasma a <strong>transcortina (CBG, cortisol binding globulin)</strong> en ~75% y a albúmina en ~15%. Solo la fracción libre es activa.</li>
+      <li>Son <strong>liposolubles</strong> → atraviesan BHE (importante para edema cerebral y meningitis), placenta (importa en el embarazo), y membranas celulares libremente.</li>
+    </ul>
+  </div>
+
+  <h3>Metabolismo y Eliminación</h3>
+  <div class="card card-green">
+    <ul>
+      <li>Metabolismo <strong>hepático</strong> (CYP3A4, conjugación). La duración de acción depende del metabolito.</li>
+      <li>Eliminación <strong>renal</strong> (metabolitos conjugados).</li>
+      <li>La <strong>dexametasona y betametasona</strong> NO tienen actividad mineralocorticoide porque carecen del grupo 11-OH que se une al receptor mineralocorticoide.</li>
+    </ul>
+    <div class="analogy">
+      Prednisona sin hígado = como tomar un medicamento y que se quede en la caja. El hígado tiene que abrirla (activarla). Si el hígado falla, hay que comprar el medicamento ya abierto (prednisolona).
+    </div>
+  </div>
+
+  <h3>Ritmo Circadiano y Dosificación</h3>
+  <div class="highlight">
+    <p>El cortisol endógeno tiene pico a las <strong>6–8 AM</strong>. Para minimizar la supresión del eje hipotálamo-hipofisario-suprarrenal (HHS), se recomienda dar la dosis oral <strong>en la mañana temprano</strong>. Así se "monta" sobre el pico fisiológico y se minimiza la supresión.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ INDICACIONES ═══════════════════════════ -->
+<section id="indicaciones">
+  <div class="section-header">
+    <div class="section-icon">✅</div>
+    <h2>Indicaciones Clínicas</h2>
+  </div>
+
+  <div class="grid2">
+    <div class="card card-green">
+      <h4>🫁 Respiratorio</h4>
+      <ul>
+        <li>Asma aguda y crónica severa</li>
+        <li>EPOC exacerbado</li>
+        <li>SDRA (controvertido; sí en fase tardía fibrótica)</li>
+        <li>COVID-19 con requerimiento de O₂ (dexametasona)</li>
+        <li>Neumonía por P. jirovecii con PaO₂ &lt;70 mmHg</li>
+        <li>Aspiración / neumonitis química</li>
+        <li>Sarcoidosis pulmonar sintomática</li>
+      </ul>
+    </div>
+    <div class="card card-accent">
+      <h4>🦴 Reumatología</h4>
+      <ul>
+        <li>AR (artritis reumatoide) - puente con DMARDs</li>
+        <li>LES (lupus eritematoso sistémico)</li>
+        <li>Polimialgia reumática</li>
+        <li>Arteritis de células gigantes</li>
+        <li>Miositis inflamatorias (PM/DM)</li>
+        <li>Gota aguda (si AINES contraindicados)</li>
+        <li>Artritis psoriásica</li>
+      </ul>
+    </div>
+    <div class="card card-blue">
+      <h4>🧠 Neurología</h4>
+      <ul>
+        <li>Edema cerebral (tumor, cirugía) → dexametasona</li>
+        <li>Meningitis bacteriana → dexametasona precoz</li>
+        <li>Esclerosis múltiple (brotes) → metilprednisolona IV</li>
+        <li>Síndrome de Guillain-Barré (no recomendado actualmente)</li>
+        <li>Miastenia gravis</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>🏥 Endocrinología</h4>
+      <ul>
+        <li>Insuficiencia suprarrenal primaria (Addison) → hidrocortisona + fludrocortisona</li>
+        <li>Crisis suprarrenal → hidrocortisona IV urgente</li>
+        <li>Hiperplasia suprarrenal congénita</li>
+        <li>Tiroiditis subaguda</li>
+        <li>Hipercalcemia por sarcoidosis/linfoma</li>
+      </ul>
+    </div>
+    <div class="card card-red">
+      <h4>💉 Gastroenterología / Trasplante</h4>
+      <ul>
+        <li>Enfermedad de Crohn (brotes)</li>
+        <li>Colitis ulcerosa (brotes)</li>
+        <li>Hepatitis autoinmune</li>
+        <li>Inmunosupresión en trasplante</li>
+        <li>Rechazo agudo de órganos</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>⚡ Urgencias</h4>
+      <ul>
+        <li>Shock anafiláctico (adyuvante)</li>
+        <li>Edema laríngeo</li>
+        <li>Urticaria severa</li>
+        <li>Crisis addisoniana</li>
+        <li>Maduración pulmonar fetal (24–34 sem) → betametasona</li>
+      </ul>
+    </div>
+    <div class="card card-accent">
+      <h4>🔬 Hematología / Oncología</h4>
+      <ul>
+        <li>LLC, linfomas, mieloma</li>
+        <li>PTI (púrpura trombocitopénica inmune)</li>
+        <li>Anemia hemolítica autoinmune</li>
+        <li>Antieméticos (dexametasona con quimio)</li>
+        <li>Hipercalcemia neoplásica</li>
+      </ul>
+    </div>
+    <div class="card card-blue">
+      <h4>🩺 Dermatología / Otras</h4>
+      <ul>
+        <li>Dermatitis de contacto severa</li>
+        <li>Pénfigo vulgar</li>
+        <li>Síndrome de Steven-Johnson</li>
+        <li>Prevención NVPO quirúrgica (dexametasona)</li>
+        <li>Uveítis</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="highlight green" style="margin-top:1rem;">
+    <strong>Tip clave:</strong> La <strong>dexametasona</strong> es la preferida cuando NO se quiere efecto mineralocorticoide (edema cerebral, meningitis, oncología, COVID). La <strong>hidrocortisona</strong> es la preferida en crisis suprarrenal porque provee tanto glucocorticoide como mineralocorticoide.
+  </div>
+</section>
+
+<!-- ═══════════════════════════ CONTRAINDICACIONES ═══════════════════════════ -->
+<section id="contraindicaciones">
+  <div class="section-header">
+    <div class="section-icon">🚫</div>
+    <h2>Contraindicaciones</h2>
+  </div>
+
+  <div class="highlight red">
+    <strong>Regla de oro:</strong> No existen contraindicaciones absolutas en situaciones de riesgo de vida. Si el paciente se muere sin GC, se lo dás. Sí hay contraindicaciones relativas que obligan a ajustar el beneficio/riesgo.
+  </div>
+
+  <h3>Contraindicaciones Absolutas</h3>
+  <div class="card card-red">
+    <ul>
+      <li>Hipersensibilidad conocida al fármaco específico</li>
+      <li>Infección micótica sistémica sin tratar (excepto urgencia vital)</li>
+    </ul>
+  </div>
+
+  <h3>Contraindicaciones Relativas (requieren monitoreo estrecho)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Condición</th><th>Problema potencial</th><th>Consideración</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="bold-td">Diabetes mellitus</td><td>Hiperglucemia difícil de controlar</td><td>Ajustar insulina, monitoreo glucémico estricto</td></tr>
+        <tr><td class="bold-td">HTA no controlada</td><td>Retención Na⁺, ↑ PA</td><td>Preferir GC sin actividad mineralocorticoide</td></tr>
+        <tr><td class="bold-td">Úlcera péptica activa</td><td>Inhibe protección mucosa gástrica</td><td>Asociar IBP siempre</td></tr>
+        <tr><td class="bold-td">Osteoporosis</td><td>Mayor pérdida ósea</td><td>Ca²⁺ + Vit D + bifosfonatos</td></tr>
+        <tr><td class="bold-td">Infección activa (TBC, viral)</td><td>Inmunosupresión → diseminación</td><td>Tratar infección primero si es posible; en sepsis hay evidencia a favor</td></tr>
+        <tr><td class="bold-td">Psicosis o trastorno bipolar</td><td>GC pueden desencadenar episodios psicóticos</td><td>Vigilancia psiquiátrica</td></tr>
+        <tr><td class="bold-td">Glaucoma</td><td>↑ presión intraocular</td><td>Control oftalmológico</td></tr>
+        <tr><td class="bold-td">Insuficiencia cardíaca</td><td>Retención de líquidos</td><td>Preferir GC sin actividad mineralocorticoide</td></tr>
+        <tr><td class="bold-td">Embarazo 1er trimestre</td><td>Riesgo malformaciones (paladar hendido, bajo peso)</td><td>Evaluar R/B; usar prednisolona si necesario</td></tr>
+        <tr><td class="bold-td">Niños</td><td>↓ crecimiento con uso crónico</td><td>Dosis mínima eficaz; preferir inhalados</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ EFECTOS ADVERSOS ═══════════════════════════ -->
+<section id="adversos">
+  <div class="section-header">
+    <div class="section-icon">⚠</div>
+    <h2>Efectos Adversos</h2>
+  </div>
+
+  <div class="analogy">
+    Los efectos adversos de los GC son básicamente el "Síndrome de Cushing farmacológico". Todo lo que vemos en el Cushing endógeno, lo podemos ver con GC exógenos crónicos. Como si le dijéramos a la glándula "hoy trabajás vos" y metemos un jefe externo que no para de laburar.
+  </div>
+
+  <h3>Por Sistema</h3>
+  <div class="grid2">
+    <div class="card card-red">
+      <h4>Metabólicos / Endocrinos</h4>
+      <ul>
+        <li>Hiperglucemia → Diabetes esteroídea</li>
+        <li>Obesidad central, jiba de búfalo, cara de luna llena</li>
+        <li>Hiperlipidemia</li>
+        <li>Supresión del eje HHS → insuficiencia suprarrenal secundaria al suspender</li>
+        <li>Retraso del crecimiento en niños</li>
+      </ul>
+    </div>
+    <div class="card card-orange" style="border-left:3px solid var(--accent)">
+      <h4>Musculoesqueléticos</h4>
+      <ul>
+        <li><strong>Osteoporosis</strong> (por uso crónico ≥3 meses)</li>
+        <li>Necrosis avascular (cabeza femoral, más frecuente)</li>
+        <li>Miopatía esteroídea (debilidad proximal, cintura escapular y pélvica)</li>
+        <li>Retardo en consolidación de fracturas</li>
+      </ul>
+    </div>
+    <div class="card card-blue">
+      <h4>Gastrointestinales</h4>
+      <ul>
+        <li>Úlcera péptica (riesgo ×2, especialmente combinado con AINEs)</li>
+        <li>Hemorragia digestiva</li>
+        <li>Pancreatitis (raro, más con dosis altas)</li>
+        <li>Náuseas, dispepsia</li>
+      </ul>
+    </div>
+    <div class="card card-red">
+      <h4>Inmunológicos / Infecciosos</h4>
+      <ul>
+        <li>Inmunosupresión: infecciones oportunistas</li>
+        <li>Reactivación de TBC latente</li>
+        <li>Candidiasis oral (inhalados)</li>
+        <li>Herpes zoster diseminado</li>
+        <li>Sepsis por gérmenes inhabituales</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Cardiovasculares</h4>
+      <ul>
+        <li>HTA (retención de Na⁺, ↑ gasto cardíaco)</li>
+        <li>Edema periférico</li>
+        <li>Hipokalemia (arritmias)</li>
+        <li>Ateroesclerosis acelerada</li>
+      </ul>
+    </div>
+    <div class="card card-green">
+      <h4>SNC / Psiquiátricos</h4>
+      <ul>
+        <li>Insomnio (por eso se da de mañana)</li>
+        <li>Euforia, irritabilidad</li>
+        <li>Psicosis esteroídea (con dosis altas)</li>
+        <li>Depresión (al retirar)</li>
+        <li>Pseudotumor cerebri (hipertensión intracraneal benigna)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Oftalmológicos</h4>
+      <ul>
+        <li>Cataratas subcapsulares posteriores (uso crónico)</li>
+        <li>Glaucoma (↑ PIO)</li>
+      </ul>
+    </div>
+    <div class="card card-accent">
+      <h4>Cutáneos</h4>
+      <ul>
+        <li>Piel fina, fragilidad, equimosis fácil</li>
+        <li>Estrías violáceas</li>
+        <li>Acné</li>
+        <li>Retraso en cicatrización</li>
+        <li>Hirsutismo</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Supresión del Eje HHS — ¡MUY IMPORTANTE!</h3>
+  <div class="highlight red">
+    <p><strong>¿Cuándo ocurre?</strong> Con dosis ≥ 7.5 mg de prednisona/día por más de 3–4 semanas (o cualquier dosis suprafisiológica prolongada).</p>
+    <p><strong>¿Qué pasa si suspendo de golpe?</strong> El eje está dormido. La glándula suprarrenal ya no produce cortisol endógeno suficiente → <strong>crisis suprarrenal aguda</strong>: hipotensión, hipoglucemia, náuseas, fiebre, colapso. Puede matar.</p>
+    <p><strong>Solución:</strong> <strong>Reducción gradual (tapering)</strong>. La velocidad depende de la duración del tratamiento. Regla general: si estuvo más de 3 semanas con dosis altas, retirar 10% de la dosis por semana.</p>
+  </div>
+
+  <div class="analogy">
+    El eje HHS es como un empleado que laburó 20 años, luego le mandamos un reemplazante externo (el GC) y le dijimos que se tome vacaciones. Cuando el reemplazante se va de repente, el empleado tardó tanto tiempo en "desactivarse" que no puede volver a trabajar de un día para el otro. Necesita re-adaptación gradual.
+  </div>
+</section>
+
+<!-- ═══════════════════════════ INTERACCIONES ═══════════════════════════ -->
+<section id="interacciones">
+  <div class="section-header">
+    <div class="section-icon">🔗</div>
+    <h2>Interacciones Farmacológicas Importantes</h2>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Fármaco</th><th>Interacción</th><th>Consecuencia</th><th>Acción</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="bold-td">AINEs / Aspirina</td>
+          <td>Sinergismo ulcerogénico</td>
+          <td>↑↑ riesgo úlcera y hemorragia GI</td>
+          <td>Agregar IBP siempre que se combinen</td>
+        </tr>
+        <tr>
+          <td class="bold-td">Inductores CYP3A4 (rifampicina, fenitoína, carbamazepina, barbitúricos)</td>
+          <td>↑ metabolismo de GC</td>
+          <td>↓ efecto terapéutico del GC</td>
+          <td>Puede requerir ↑ dosis GC hasta 2x</td>
+        </tr>
+        <tr>
+          <td class="bold-td">Inhibidores CYP3A4 (ketoconazol, eritromicina, itraconazol, ritonavir)</td>
+          <td>↓ metabolismo de GC</td>
+          <td>↑ toxicidad GC (efecto Cushing)</td>
+          <td>Reducir dosis GC; monitoreo</td>
+        </tr>
+        <tr>
+          <td class="bold-td">Insulina / Hipoglucemiantes orales</td>
+          <td>GC antagonizan efecto hipoglucemiante</td>
+          <td>Hiperglucemia, descontrol diabético</td>
+          <td>Ajustar insulina; monitoreo glucémico</td>
+        </tr>
+        <tr>
+          <td class="bold-td">Diuréticos (furosemida, tiazidas)</td>
+          <td>Efecto aditivo hipopotasémico</td>
+          <td>Hipokalemia severa → arritmias</td>
+          <td>Monitorear K⁺; suplementar si necesario</td>
+        </tr>
+        <tr>
+          <td class="bold-td">Anticoagulantes (warfarina)</td>
+          <td>GC pueden ↑ o ↓ efecto (variable)</td>
+          <td>Inestabilidad del INR</td>
+          <td>Monitoreo frecuente de INR</td>
+        </tr>
+        <tr>
+          <td class="bold-td">Vacunas de virus vivos (sarampión, varicela, BCG)</td>
+          <td>Inmunosupresión → no montar respuesta inmune / enfermedad</td>
+          <td>Infección por vacuna o no inmunización</td>
+          <td>Contraindicadas con GC inmunosupresores (≥20 mg/día prednisona ≥2 sem)</td>
+        </tr>
+        <tr>
+          <td class="bold-td">Estatinas (simvastatina, lovastatina)</td>
+          <td>Ambos metabolizados por CYP3A4</td>
+          <td>↑ niveles de estatina → miopatía</td>
+          <td>Usar estatinas con menor metabolismo CYP3A4 (rosuvastatina, pravastatina)</td>
+        </tr>
+        <tr>
+          <td class="bold-td">Ciclosporina / Tacrolimus</td>
+          <td>GC y calcineurínicos: inmunosupresión aditiva</td>
+          <td>Mayor infecciones oportunistas</td>
+          <td>Vigilancia infecciosa intensa en trasplante</td>
+        </tr>
+        <tr>
+          <td class="bold-td">Digoxina</td>
+          <td>Hipokalemia por GC ↑ toxicidad digitálica</td>
+          <td>Arritmias, bradicardia, intoxicación digitálica</td>
+          <td>Control K⁺ y ECG</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="highlight">
+    <strong>Regla mnemotécnica:</strong> <code>RIFE</code> = <strong>Rifampicina, Inductores CYP, Fenitoína, Efecto Reducido</strong> → reducen el efecto del GC. Todos los otros inhibidores hacen lo contrario (↑ toxicidad).
+  </div>
+</section>
+
+<!-- ═══════════════════════════ CASOS ESPECIALES ═══════════════════════════ -->
+<section id="especiales">
+  <div class="section-header">
+    <div class="section-icon">🤰</div>
+    <h2>Uso en Situaciones Especiales</h2>
+  </div>
+
+  <h3>🤰 Embarazo</h3>
+  <div class="card card-green">
+    <ul>
+      <li><strong>Prednisolona:</strong> GC de elección en embarazo para enfermedades maternas (LES, asma, AR). Se metaboliza en placenta → baja exposición fetal.</li>
+      <li><strong>Dexametasona / Betametasona:</strong> Cruzan la placenta eficientemente → se usan INTENCIONALMENTE para la <strong>maduración pulmonar fetal</strong> (24–34 semanas, ciclo completo = betametasona 12 mg IM cada 24h × 2 dosis).</li>
+      <li><strong>Riesgos con uso crónico materno:</strong> Insuficiencia suprarrenal neonatal, bajo peso, paladar hendido (especialmente 1er trimestre). Debe ser mínima dosis eficaz.</li>
+      <li><strong>Crisis suprarrenal en el parto:</strong> Dar "dosis de estrés" de hidrocortisona IV a pacientes que tomaron GC crónicamente.</li>
+    </ul>
+    <div class="analogy">
+      Prednisolona en embarazo es como una barrera de seguridad: la mamá toma el fármaco, pero la placenta lo "filtra". Dexametasona pasa recto: por eso la usamos cuando queremos madurar los pulmones del bebé.
+    </div>
+  </div>
+
+  <h3>🦠 Infección Activa</h3>
+  <div class="card card-red">
+    <h4>Regla general: tratar la infección primero</h4>
+    <ul>
+      <li><strong>TBC activa:</strong> GC solo si hay TBC + meningitis tuberculosa (dexametasona) o TBC pericárdica. Si hay TBC latente y se van a usar GC crónicos → dar profilaxis con isoniazida.</li>
+      <li><strong>Sepsis:</strong> Hidrocortisona IV en dosis bajas (200 mg/día) puede usarse en shock séptico refractario a vasopresores. NO se usa en sepsis sin shock.</li>
+      <li><strong>Neumonía por Pneumocystis jirovecii (PCP):</strong> Si PaO₂ &lt; 70 mmHg → prednisona 40 mg c/12h por 5 días (luego se reduce). Mejora sobrevida.</li>
+      <li><strong>COVID-19:</strong> Dexametasona 6 mg/día × 10 días si O₂ suplementario o VM. Evidencia RECOVERY. No usar si no requiere O₂.</li>
+      <li><strong>Meningitis bacteriana:</strong> Dexametasona 0.15 mg/kg c/6h × 4 días (iniciada antes o con la 1er dosis de ATB). Reduce inflamación, sordera y mortalidad (especialmente en S. pneumoniae).</li>
+      <li><strong>NO usar en:</strong> Infecciones virales simples (gripe, gastroenteritis), varicela sin complicaciones, micosis sistémica sin tratar.</li>
+    </ul>
+  </div>
+
+  <h3>🧒 Pediatría</h3>
+  <div class="card card-blue">
+    <ul>
+      <li>Riesgo de <strong>retardo del crecimiento</strong> con uso sistémico crónico → usar la dosis mínima eficaz, y preferir GC inhalados en asma.</li>
+      <li>En croup (laringotraqueobronquitis): <strong>dexametasona 0.6 mg/kg oral</strong> dosis única → muy efectivo.</li>
+      <li>Síndrome nefrótico en niños: prednisona es de primera línea.</li>
+      <li>Monitorear crecimiento cada 6 meses si tratamiento crónico.</li>
+    </ul>
+  </div>
+
+  <h3>👴 Adulto Mayor</h3>
+  <div class="card">
+    <ul>
+      <li>Mayor riesgo de osteoporosis → iniciar Ca²⁺ 1000–1500 mg/día + vitamina D3 800 UI/día desde el inicio. Si dosis alta o duración &gt;3 meses: agregar <strong>bifosfonatos</strong> (alendronato).</li>
+      <li>Mayor riesgo de HTA, diabetes, confusion mental, infecciones.</li>
+      <li>Mayor riesgo de miopatía → vigilar fuerza proximal.</li>
+    </ul>
+  </div>
+
+  <h3>🏥 Insuficiencia Suprarrenal — Dosis de Estrés</h3>
+  <div class="highlight">
+    <p>Pacientes con GC crónicos (≥7.5 mg prednisona/día × 3 sem) que serán sometidos a <strong>cirugía mayor, infección grave, trauma</strong> → deben recibir <strong>dosis de estrés</strong>:</p>
+    <ul>
+      <li>Estrés menor (cirugía ambulatoria): doblar dosis habitual oral ese día</li>
+      <li>Estrés moderado: hidrocortisona 50–75 mg IV c/8h × 1–2 días</li>
+      <li>Estrés mayor (cirugía cardíaca, shock): hidrocortisona 100 mg IV c/8h hasta estabilizar</li>
+    </ul>
+  </div>
+
+  <h3>🩸 Hepatopatía</h3>
+  <div class="card card-accent">
+    <p>La prednisona y cortisona son prodrogas que requieren conversión hepática. En <strong>hepatopatía grave</strong> (Child B–C), usar directamente <strong>prednisolona</strong> o <strong>hidrocortisona</strong> (ya son la forma activa).</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ FLASHCARDS ═══════════════════════════ -->
+<section id="flashcards">
+  <div class="section-header">
+    <div class="section-icon">🃏</div>
+    <h2>Flashcards</h2>
+  </div>
+
+  <div class="fc-controls">
+    <button class="fc-btn" id="shuffleBtn" onclick="shuffleCards()">🔀 Mezclar</button>
+    <button class="fc-btn" id="resetBtn" onclick="resetCards()">↺ Reiniciar</button>
+    <span class="fc-counter" id="fcCounter">1 / 28</span>
+  </div>
+
+  <div class="fc-progress"><div class="fc-progress-bar" id="fcBar" style="width:3.6%"></div></div>
+
+  <div class="flashcard-area">
+    <div class="flashcard" id="flashcard" onclick="flipCard()">
+      <div class="fc-face fc-front">
+        <div class="fc-label">Pregunta</div>
+        <div class="fc-question" id="fcQuestion"></div>
+        <div class="fc-hint">Tocá la tarjeta para ver la respuesta</div>
+      </div>
+      <div class="fc-face fc-back">
+        <div class="fc-label">Respuesta</div>
+        <div class="fc-answer" id="fcAnswer"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fc-nav">
+    <button onclick="prevCard()">← Anterior</button>
+    <button onclick="nextCard()">Siguiente →</button>
+  </div>
+</section>
+
+</main>
+
+<script>
+// ─── THEME ───
+function toggleTheme() {
+  document.body.classList.toggle('light-mode');
+}
+
+// ─── SCROLL REVEAL ───
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.05 });
+document.querySelectorAll('section').forEach(s => observer.observe(s));
+
+// ─── MCQ (inline in flashcards section removed, kept standalone) ───
+document.querySelectorAll('.mcq-opt').forEach(opt => {
+  opt.addEventListener('click', function() {
+    const card = this.closest('.mcq-card');
+    if (card.dataset.answered) return;
+    card.dataset.answered = 1;
+    card.querySelectorAll('.mcq-opt').forEach(o => {
+      if (o.dataset.correct) o.classList.add('correct');
+      else o.classList.add('wrong');
+    });
+    if (this.dataset.correct) this.classList.remove('wrong');
+    card.querySelector('.mcq-explanation').style.display = 'block';
+  });
+});
+
+// ─── FLASHCARDS ───
+const cards = [
+  { q: "¿Cuál es el mecanismo de acción principal de los glucocorticoides?", a: "Se unen al receptor citoplasmático GR → el complejo entra al núcleo → transactivación (activa genes antiinflamatorios) y transrepresión (inhibe NF-κB y AP-1 → ↓ citocinas proinflamatorias como IL-1, IL-6, TNF-α, y COX-2)." },
+  { q: "¿Qué proteínas mantienen al receptor GR inactivo en el citoplasma?", a: "Las proteínas de choque térmico HSP90 (Heat Shock Proteins). El GC al unirse desplaza al HSP90 y permite que el complejo migre al núcleo." },
+  { q: "¿Cuál es la dosis equivalente antiinflamatoria de Prednisona respecto al Cortisol?", a: "5 mg de Prednisona = 20 mg de Cortisol (hidrocortisona). La prednisona tiene 4x más potencia antiinflamatoria que el cortisol." },
+  { q: "¿Qué GC se usa para la maduración pulmonar fetal y por qué no se usa Prednisolona?", a: "Betametasona (12 mg IM c/24h × 2 dosis). Porque la prednisolona se metaboliza en la placenta y no llega bien al feto. Betametasona y dexametasona cruzan la placenta activamente." },
+  { q: "¿Por qué en hepatopatía grave se prefiere Prednisolona sobre Prednisona?", a: "Porque la Prednisona es una prodroga que necesita ser convertida en prednisolona por el hígado para ser activa. En hepatopatía grave esa conversión es insuficiente." },
+  { q: "¿Qué fármaco inductor del CYP3A4 puede reducir hasta un 50% el efecto de los GC?", a: "La Rifampicina (también fenitoína, carbamazepina y barbitúricos). Al inducir el CYP3A4 aceleran el metabolismo del GC, disminuyendo sus niveles plasmáticos." },
+  { q: "¿Cuál es el GC de elección en el edema cerebral y por qué?", a: "Dexametasona. Por su altísima potencia antiinflamatoria (×25–30), larga duración (36–54h) y nula actividad mineralocorticoide (no genera edema por retención de Na⁺)." },
+  { q: "¿Qué es la 'dosis de estrés' y cuándo se indica?", a: "Es la dosis de GC extra que se da a pacientes en tratamiento crónico que sufren estrés agudo (cirugía, infección grave, trauma) para compensar la insuficiencia suprarrenal secundaria. Ejemplo: hidrocortisona 100 mg IV c/8h en estrés mayor." },
+  { q: "¿Qué ocurre si se suspende abruptamente un tratamiento prolongado con GC?", a: "Crisis suprarrenal aguda por insuficiencia suprarrenal secundaria (el eje HHS estaba suprimido). Se manifiesta con hipotensión, hipoglucemia, náuseas, fiebre y puede ser fatal. Siempre hacer tapering gradual." },
+  { q: "¿Con qué dosis y tiempo de uso comienza la supresión del eje HHS?", a: "Con ≥ 7.5 mg/día de prednisona (o equivalente) por más de 3–4 semanas. Por eso se debe administrar de mañana para aprovechar el pico fisiológico de cortisol y minimizar la supresión." },
+  { q: "¿Cuál es la tríada clásica del Síndrome de Cushing iatrogénico?", a: "1) Obesidad central con cara de luna llena y jiba de búfalo. 2) Fragilidad cutánea con estrías violáceas. 3) Osteoporosis con tendencia a fracturas. A esto se suman: HTA, diabetes, miopatía, inmunosupresión." },
+  { q: "¿Qué GC inhalado tiene mayor absorción sistémica y cuál menor?", a: "Mayor absorción sistémica: Beclometasona. Menor: Ciclesonida y Fluticasona furoato (alta extracción de primer paso hepático → menos efecto sistémico)." },
+  { q: "¿En qué dosis y por qué se usa Dexametasona en meningitis bacteriana?", a: "0.15 mg/kg IV c/6h × 4 días, iniciada antes o junto con el primer antibiótico. Reduce la inflamación meníngea, la sordera postestreptocócica y la mortalidad por S. pneumoniae." },
+  { q: "¿Cuál es el GC de elección en la meningitis tuberculosa?", a: "Dexametasona (o prednisolona). Reduce mortalidad y secuelas neurológicas. Es una de las pocas situaciones donde se usa GC con infección activa por bacterias." },
+  { q: "¿Cuándo se usa GC en neumonía por Pneumocystis jirovecii (PCP)?", a: "Cuando PaO₂ <70 mmHg o gradiente alvéolo-arterial >35 mmHg. Se usa prednisona 40 mg c/12h los primeros 5 días, luego se reduce. Mejora significativamente la sobrevida." },
+  { q: "¿Por qué los GC están indicados en COVID-19 pero NO en todos los pacientes?", a: "Solo cuando hay requerimiento de O₂ suplementario o ventilación mecánica. La dexametasona 6 mg/día × 10 días (estudio RECOVERY) redujo mortalidad. En pacientes sin O₂ no hay beneficio (y puede ser perjudicial por inmunosupresión)." },
+  { q: "¿Qué GC se usa en el shock séptico refractario y en qué dosis?", a: "Hidrocortisona IV 200 mg/día (en infusión continua o 50 mg c/6h), solo si hay shock refractario a volumen y vasopresores. NO en sepsis sin shock." },
+  { q: "¿Cuál es la interacción más peligrosa entre GC y diuréticos?", a: "Hipokalemia aditiva: los GC (especialmente los que tienen actividad mineralocorticoide) ya producen pérdida de K⁺, y los diuréticos de asa/tiazídicos también. Resultado: hipokalemia severa que puede causar arritmias, especialmente si hay digoxina." },
+  { q: "¿Por qué los GC de larga duración (dexametasona, betametasona) tienen nula actividad mineralocorticoide?", a: "Porque carecen del grupo 11β-OH (o tienen un flúor en posición 9α que modifica la afinidad) que permite la unión al receptor mineralocorticoide. Por eso no retienen Na⁺ ni eliminan K⁺." },
+  { q: "¿Cuáles son las vacunas contraindicadas en pacientes que reciben GC inmunosupresores?", a: "Las vacunas de virus vivos atenuados: BCG, triple viral (sarampión/rubéola/parotiditis), varicela, fiebre amarilla, fiebre tifoidea oral. Están contraindicadas con dosis ≥20 mg/día de prednisona por ≥2 semanas." },
+  { q: "¿Qué profilaxis se debe dar si hay TBC latente y se va a iniciar GC crónico?", a: "Isoniazida 300 mg/día por 9 meses (o 6 meses según esquema local) para evitar la reactivación tuberculosa. Siempre hacer PPD/Quantiferon antes de iniciar GC crónicos." },
+  { q: "¿Cuál es el GC de elección para uso sistémico en embarazo y por qué?", a: "Prednisolona. Porque se metaboliza en la placenta (se convierte en prednisona inactiva), por lo que la exposición fetal es mínima (~10% de la dosis materna). Dexametasona y betametasona cruzan la placenta activamente." },
+  { q: "¿Qué medidas se toman para prevenir la osteoporosis por GC?", a: "Calcio 1000–1500 mg/día + Vitamina D3 800 UI/día desde el inicio. Si la dosis es ≥7.5 mg/día de prednisona por >3 meses: agregar bifosfonatos (alendronato 70 mg/semana). Densitometría ósea basal y de seguimiento." },
+  { q: "¿Qué es la miopatía esteroídea y cómo se presenta?", a: "Es el catabolismo muscular por GC crónicos. Se presenta como debilidad muscular proximal (cinturas escapular y pélvica): dificultad para levantarse de una silla, subir escaleras, levantar los brazos. Sin enzimas musculares elevadas (a diferencia de polimiositis)." },
+  { q: "¿Por qué se da la dosis de GC de mañana?", a: "Para coincidir con el pico fisiológico de cortisol endógeno (6–8 AM) y así minimizar la supresión del eje HHS. Si se da a la tarde/noche, suprime el eje en su fase de mayor actividad, aumentando el riesgo de insuficiencia suprarrenal." },
+  { q: "¿Cuál es la necrosis avascular más frecuente asociada a GC?", a: "La necrosis avascular de la cabeza femoral (cadera). También puede afectar la cabeza humeral. Se produce por interrupción del flujo vascular al hueso, favorecida por el efecto GC sobre el metabolismo lipídico (émbolos grasos) y el hueso." },
+  { q: "¿Qué efecto oftalmológico tiene el uso crónico de GC?", a: "Dos efectos: 1) Cataratas subcapsulares posteriores (acumulación de GC en el cristalino → cambios proteicos). 2) Glaucoma (↑ presión intraocular por ↑ producción de humor acuoso y ↓ drenaje). Ambos son raros con GC inhalados correctamente usados." },
+  { q: "¿Qué GC usar en un niño con croup (laringotraqueobronquitis aguda)?", a: "Dexametasona 0.6 mg/kg oral (máximo 10 mg), dosis única. Es altamente efectiva en reducir la obstrucción de la vía aérea, el estridor y las hospitalizaciones. La alternativa es budesonida nebulizada." }
+];
+
+let currentIdx = 0;
+let order = [...Array(cards.length).keys()];
+let flipped = false;
+
+function renderCard() {
+  const card = cards[order[currentIdx]];
+  document.getElementById('fcQuestion').textContent = card.q;
+  document.getElementById('fcAnswer').textContent = card.a;
+  document.getElementById('fcCounter').textContent = `${currentIdx + 1} / ${cards.length}`;
+  document.getElementById('fcBar').style.width = `${((currentIdx + 1) / cards.length) * 100}%`;
+  const fc = document.getElementById('flashcard');
+  fc.classList.remove('flipped');
+  flipped = false;
+}
+
+function flipCard() {
+  flipped = !flipped;
+  document.getElementById('flashcard').classList.toggle('flipped', flipped);
+}
+
+function nextCard() {
+  if (currentIdx < cards.length - 1) { currentIdx++; renderCard(); }
+}
+function prevCard() {
+  if (currentIdx > 0) { currentIdx--; renderCard(); }
+}
+function shuffleCards() {
+  for (let i = order.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  currentIdx = 0; renderCard();
+}
+function resetCards() {
+  order = [...Array(cards.length).keys()];
+  currentIdx = 0; renderCard();
+}
+
+// keyboard nav
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') nextCard();
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') prevCard();
+  else if (e.key === ' ') { e.preventDefault(); flipCard(); }
+});
+
+renderCard();
+</script>
+</body>
+</html>

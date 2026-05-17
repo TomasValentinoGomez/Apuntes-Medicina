@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Antituberculosos — Terapéutica</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:ital,wght@0,300;0,400;0,600;1,300&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  :root {
+    --bg: #0c1018;
+    --surface: #141820;
+    --surface2: #1a2030;
+    --border: #252e45;
+    --accent: #4fc3a1;
+    --accent2: #e8944a;
+    --accent3: #e05a7a;
+    --accent4: #6a9ee8;
+    --accent5: #b47fe8;
+    --text: #cdd4e0;
+    --text-muted: #6b7a99;
+    --text-bright: #edf2ff;
+    --glow: rgba(79,195,161,0.12);
+  }
+  .light-mode {
+    --bg: #f0f4f0;
+    --surface: #ffffff;
+    --surface2: #e6ede9;
+    --border: #c5d4cc;
+    --accent: #2a8f72;
+    --accent2: #c06820;
+    --accent3: #b83050;
+    --accent4: #3060b8;
+    --accent5: #7040b8;
+    --text: #1e2820;
+    --text-muted: #5a6e60;
+    --text-bright: #0e180e;
+    --glow: rgba(42,143,114,0.1);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    background:var(--bg);
+    color:var(--text);
+    font-family:'DM Sans',sans-serif;
+    font-size:16px;
+    line-height:1.7;
+    transition:background 0.3s, color 0.3s;
+  }
+
+  /* HEADER */
+  header {
+    background:linear-gradient(135deg,#080d14 0%,#0f1a2a 50%,#0c1018 100%);
+    border-bottom:1px solid var(--border);
+    padding:3rem 2rem 2rem;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .light-mode header { background:linear-gradient(135deg,#d0e8d8 0%,#e8f4ec 50%,#d8eed8 100%); }
+  header::before {
+    content:'';
+    position:absolute;inset:0;
+    background:radial-gradient(ellipse at 50% 0%,rgba(79,195,161,0.14) 0%,transparent 70%);
+    pointer-events:none;
+  }
+  .badge {
+    display:inline-block;
+    background:var(--accent);
+    color:#080d14;
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.7rem;
+    font-weight:600;
+    padding:0.25rem 0.8rem;
+    border-radius:2px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    margin-bottom:1rem;
+  }
+  h1 {
+    font-family:'Syne',sans-serif;
+    font-size:clamp(2.2rem,5vw,3.8rem);
+    font-weight:800;
+    color:var(--text-bright);
+    line-height:1.1;
+    margin-bottom:0.5rem;
+  }
+  .subtitle { color:var(--text-muted); font-size:1rem; font-style:italic; margin-bottom:1.5rem; }
+  .theme-btn {
+    position:fixed;top:1rem;right:1rem;z-index:999;
+    background:var(--surface2);border:1px solid var(--border);
+    color:var(--text);padding:0.5rem 1rem;border-radius:6px;
+    cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:0.75rem;
+    transition:all 0.2s;
+  }
+  .theme-btn:hover { border-color:var(--accent);color:var(--accent); }
+
+  /* NAV */
+  nav {
+    background:var(--surface);border-bottom:1px solid var(--border);
+    padding:0.75rem 2rem;display:flex;gap:0.5rem;flex-wrap:wrap;
+    justify-content:center;position:sticky;top:0;z-index:100;
+  }
+  nav a {
+    color:var(--text-muted);text-decoration:none;
+    font-family:'JetBrains Mono',monospace;font-size:0.7rem;
+    padding:0.3rem 0.65rem;border-radius:4px;border:1px solid transparent;
+    transition:all 0.2s;white-space:nowrap;
+  }
+  nav a:hover { color:var(--accent);border-color:var(--accent);background:var(--glow); }
+
+  /* MAIN */
+  main { max-width:940px;margin:0 auto;padding:2rem 1.5rem 4rem; }
+
+  /* SECTIONS */
+  section { margin-bottom:3.5rem;opacity:0;transform:translateY(18px);transition:opacity 0.5s,transform 0.5s; }
+  section.visible { opacity:1;transform:translateY(0); }
+  .section-header { display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;padding-bottom:0.75rem;border-bottom:1px solid var(--border); }
+  .section-icon { width:38px;height:38px;background:var(--glow);border:1px solid var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0; }
+  h2 { font-family:'Syne',sans-serif;font-size:1.7rem;color:var(--text-bright);font-weight:700; }
+  h3 { font-family:'Syne',sans-serif;font-size:1.15rem;color:var(--accent);margin:1.5rem 0 0.75rem; }
+  h4 { font-family:'JetBrains Mono',monospace;font-size:0.82rem;color:var(--accent2);text-transform:uppercase;letter-spacing:0.08em;margin:1rem 0 0.4rem; }
+  p { margin-bottom:0.85rem; }
+
+  /* CARDS */
+  .card { background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.25rem 1.5rem;margin-bottom:1rem;transition:border-color 0.2s; }
+  .card:hover { border-color:var(--accent); }
+  .card-green { border-left:3px solid var(--accent); }
+  .card-orange { border-left:3px solid var(--accent2); }
+  .card-red { border-left:3px solid var(--accent3); }
+  .card-blue { border-left:3px solid var(--accent4); }
+  .card-purple { border-left:3px solid var(--accent5); }
+
+  .highlight { background:var(--glow);border:1px solid var(--accent);border-radius:8px;padding:1rem 1.25rem;margin:1rem 0; }
+  .highlight.orange { background:rgba(232,148,74,0.08);border-color:var(--accent2); }
+  .highlight.red { background:rgba(224,90,122,0.08);border-color:var(--accent3); }
+  .highlight.blue { background:rgba(106,158,232,0.08);border-color:var(--accent4); }
+  .highlight.purple { background:rgba(180,127,232,0.08);border-color:var(--accent5); }
+
+  .analogy { background:var(--surface2);border:1px dashed var(--border);border-radius:8px;padding:1rem 1.25rem;margin:0.75rem 0;font-style:italic;color:var(--text-muted); }
+  .analogy::before { content:'🧠 Analogía: ';font-style:normal;color:var(--accent);font-weight:600; }
+
+  /* TABLE */
+  .table-wrap { overflow-x:auto;margin:1rem 0;border-radius:8px;border:1px solid var(--border); }
+  table { width:100%;border-collapse:collapse;font-size:0.86rem; }
+  th { background:var(--surface2);color:var(--accent);font-family:'JetBrains Mono',monospace;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.06em;padding:0.75rem 1rem;text-align:left;border-bottom:1px solid var(--border); }
+  td { padding:0.65rem 1rem;border-bottom:1px solid var(--border);vertical-align:top; }
+  tr:last-child td { border-bottom:none; }
+  tr:hover td { background:var(--glow); }
+  .bold-td { font-weight:600;color:var(--text-bright); }
+
+  ul,ol { padding-left:1.5rem;margin-bottom:0.85rem; }
+  li { margin-bottom:0.4rem; }
+  li::marker { color:var(--accent); }
+  code { font-family:'JetBrains Mono',monospace;font-size:0.82em;background:var(--surface2);padding:0.1em 0.35em;border-radius:3px;color:var(--accent); }
+
+  .tag { display:inline-block;font-family:'JetBrains Mono',monospace;font-size:0.68rem;padding:0.15rem 0.5rem;border-radius:3px;margin:0.1rem; }
+  .tag-green { background:rgba(79,195,161,0.15);color:var(--accent);border:1px solid var(--accent); }
+  .tag-orange { background:rgba(232,148,74,0.15);color:var(--accent2);border:1px solid var(--accent2); }
+  .tag-red { background:rgba(224,90,122,0.15);color:var(--accent3);border:1px solid var(--accent3); }
+  .tag-blue { background:rgba(106,158,232,0.15);color:var(--accent4);border:1px solid var(--accent4); }
+  .tag-purple { background:rgba(180,127,232,0.15);color:var(--accent5);border:1px solid var(--accent5); }
+
+  .grid2 { display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem; }
+  .grid3 { display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem; }
+
+  /* ESQUEMA VISUAL */
+  .esquema-box {
+    background:var(--surface);border:1px solid var(--border);border-radius:12px;
+    padding:1.5rem;margin:1rem 0;
+  }
+  .fase-bar {
+    display:flex;align-items:stretch;border-radius:8px;overflow:hidden;
+    margin:0.75rem 0;font-size:0.82rem;
+  }
+  .fase-label {
+    background:var(--accent);color:#080d14;font-family:'JetBrains Mono',monospace;
+    font-weight:600;font-size:0.72rem;writing-mode:horizontal-tb;
+    padding:0.75rem 1rem;display:flex;align-items:center;white-space:nowrap;
+    flex-shrink:0;
+  }
+  .fase-content { background:var(--surface2);padding:0.75rem 1rem;flex:1; }
+  .fase-label.orange { background:var(--accent2); }
+  .fase-label.blue { background:var(--accent4);color:#fff; }
+  .fase-label.red { background:var(--accent3);color:#fff; }
+  .fase-label.purple { background:var(--accent5);color:#fff; }
+
+  /* DRUG CARD */
+  .drug-card {
+    background:var(--surface);border:1px solid var(--border);border-radius:12px;
+    padding:1.5rem;margin-bottom:1.25rem;
+  }
+  .drug-header {
+    display:flex;align-items:baseline;gap:0.75rem;margin-bottom:1rem;
+    flex-wrap:wrap;
+  }
+  .drug-name { font-family:'Syne',sans-serif;font-size:1.3rem;color:var(--text-bright);font-weight:700; }
+  .drug-abbrev { font-family:'JetBrains Mono',monospace;font-size:1.1rem;color:var(--accent);font-weight:600; }
+  .drug-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0.75rem; }
+  .drug-prop { background:var(--surface2);border-radius:6px;padding:0.6rem 0.85rem; }
+  .drug-prop-label { font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.2rem; }
+  .drug-prop-val { font-size:0.88rem;color:var(--text); }
+
+  /* FLASHCARDS */
+  .fc-controls { display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;margin-bottom:1.5rem; }
+  .fc-btn { background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:0.5rem 1.1rem;border-radius:6px;cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:0.8rem;transition:all 0.2s; }
+  .fc-btn:hover { background:var(--accent);color:#080d14;border-color:var(--accent); }
+  .fc-counter { margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:0.82rem;color:var(--text-muted); }
+  .flashcard-area { display:flex;justify-content:center;perspective:1000px;margin-bottom:1.5rem; }
+  .flashcard { width:100%;max-width:660px;min-height:220px;position:relative;cursor:pointer;transform-style:preserve-3d;transition:transform 0.55s cubic-bezier(0.4,0,0.2,1); }
+  .flashcard.flipped { transform:rotateY(180deg); }
+  .fc-face { position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem;text-align:center; }
+  .fc-front { background:var(--surface);border:1px solid var(--accent);box-shadow:0 0 30px rgba(79,195,161,0.08); }
+  .fc-back { background:var(--surface2);border:1px solid var(--accent2);transform:rotateY(180deg); }
+  .fc-label { font-family:'JetBrains Mono',monospace;font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-muted);margin-bottom:1rem; }
+  .fc-question { font-family:'Syne',sans-serif;font-size:1.1rem;color:var(--text-bright);line-height:1.4; }
+  .fc-answer { font-size:0.93rem;color:var(--text);line-height:1.6; }
+  .fc-hint { font-size:0.75rem;color:var(--text-muted);margin-top:1rem; }
+  .fc-nav { display:flex;gap:1rem;justify-content:center; }
+  .fc-nav button { background:var(--surface);border:1px solid var(--border);color:var(--text);padding:0.6rem 1.5rem;border-radius:6px;cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:0.82rem;transition:all 0.2s; }
+  .fc-nav button:hover { border-color:var(--accent);color:var(--accent); }
+  .fc-progress { background:var(--surface2);border-radius:4px;height:4px;margin-bottom:1rem;overflow:hidden; }
+  .fc-progress-bar { height:100%;background:var(--accent);border-radius:4px;transition:width 0.3s; }
+
+  @media (max-width:600px) {
+    nav a { font-size:0.63rem;padding:0.22rem 0.45rem; }
+    h1 { font-size:2rem; }
+  }
+</style>
+</head>
+<body>
+<button class="theme-btn" onclick="toggleTheme()">☀ / ☾</button>
+
+<header>
+  <div class="badge">Terapéutica · Infectología</div>
+  <h1>Antituberculosos</h1>
+  <p class="subtitle">Fármacos · Esquemas · MDR/XDR · Adversos · HIV · Embarazo · Flashcards</p>
+</header>
+
+<nav>
+  <a href="#intro">🦠 Intro</a>
+  <a href="#farmacos">💊 Fármacos 1ª línea</a>
+  <a href="#segunda">📦 2ª línea</a>
+  <a href="#esquemas">📋 Esquemas</a>
+  <a href="#retratamiento">🔁 Retratamiento</a>
+  <a href="#resistencia">🛡 MDR/XDR</a>
+  <a href="#adversos">⚠ Adversos</a>
+  <a href="#interacciones">🔗 Interacciones</a>
+  <a href="#especiales">🤰 HIV / Embarazo</a>
+  <a href="#flashcards">🃏 Flashcards</a>
+</nav>
+
+<main>
+
+<!-- ══════════════ INTRO ══════════════ -->
+<section id="intro">
+  <div class="section-header">
+    <div class="section-icon">🦠</div>
+    <h2>Introducción: por qué la TB es tan difícil de tratar</h2>
+  </div>
+
+  <div class="analogy">
+    Tratar la TB es como apagar un incendio dentro de una fortaleza de piedra. El bacilo está protegido por una pared celular de cera (ácidos micólicos) que lo hace casi impermeable. Vive dentro de macrófagos, puede "dormir" por años (bacilos latentes) y si le mandás un solo fármaco, rápidamente muta y se hace resistente. Por eso necesitamos: varios fármacos a la vez + tiempo largo.
+  </div>
+
+  <div class="grid2">
+    <div class="card card-green">
+      <h4>Mycobacterium tuberculosis — características</h4>
+      <ul>
+        <li>Bacilo ácido-alcohol resistente (BAAR) — pared con ácidos micólicos</li>
+        <li>Aerobio estricto → se localiza en lóbulos superiores (alta PO₂)</li>
+        <li>Crecimiento lento: duplicación cada 15–20 h (E. coli: 20 min)</li>
+        <li>3 poblaciones: <strong>activos</strong> (extracelulares), <strong>semi-activos</strong> (intracelulares), <strong>latentes</strong> (durmientes)</li>
+        <li>Mutación espontánea de resistencia: ~1 cada 10⁶–10⁸ bacilos</li>
+      </ul>
+    </div>
+    <div class="card card-orange">
+      <h4>Por qué usamos ≥4 fármacos</h4>
+      <ul>
+        <li>Cada fármaco actúa sobre una subpoblación diferente</li>
+        <li>Si usamos solo uno → los resistentes naturales sobreviven y proliferan</li>
+        <li>Con 4 fármacos la probabilidad de resistencia simultánea a todos es 10⁻²⁴ → prácticamente imposible</li>
+        <li>La combinación también acorta el tratamiento: sin PZA/RIF serían ≥18 meses</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Poblaciones bacterianas y fármacos activos</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Población</th><th>Ubicación</th><th>Actividad metabólica</th><th>Fármaco más activo</th></tr></thead>
+      <tbody>
+        <tr><td class="bold-td">Bacilos activos</td><td>Extracelular (cavidades)</td><td>Alta</td><td>Isoniazida (H), Rifampicina (R)</td></tr>
+        <tr><td class="bold-td">Bacilos semi-activos ácidos</td><td>Interior del fagolisosoma (pH bajo)</td><td>Intermitente</td><td>Pirazinamida (Z)</td></tr>
+        <tr><td class="bold-td">Bacilos intracelulares</td><td>Macrófago (pH neutro)</td><td>Baja</td><td>Rifampicina (R), Isoniazida (H)</td></tr>
+        <tr><td class="bold-td">Bacilos latentes</td><td>Granuloma / tejido</td><td>Mínima (durmientes)</td><td>Rifampicina (R) — lentamente</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ══════════════ FARMACOS 1ª LÍNEA ══════════════ -->
+<section id="farmacos">
+  <div class="section-header">
+    <div class="section-icon">💊</div>
+    <h2>Fármacos de Primera Línea</h2>
+  </div>
+  <p>Sigla nemotécnica: <code>HRZE</code> o <code>RIPE</code> (en inglés). Son los 4 pilares del tratamiento estándar.</p>
+
+  <!-- ISONIAZIDA -->
+  <div class="drug-card">
+    <div class="drug-header">
+      <span class="drug-name">Isoniazida</span>
+      <span class="drug-abbrev">H (INH)</span>
+      <span class="tag tag-green">Bactericida</span>
+      <span class="tag tag-blue">Pilar del esquema</span>
+    </div>
+    <div class="drug-grid">
+      <div class="drug-prop"><div class="drug-prop-label">Mecanismo</div><div class="drug-prop-val">Inhibe la enoil-ACP reductasa (InhA) → bloquea síntesis de ácidos micólicos de la pared celular. Requiere activación por KatG (catalasa-peroxidasa bacteriana).</div></div>
+      <div class="drug-prop"><div class="drug-prop-label">Dosis adulto</div><div class="drug-prop-val">5 mg/kg/día (máx. 300 mg/día) oral en ayunas</div></div>
+      <div class="drug-prop"><div class="drug-prop-label">Farmacocinética</div><div class="drug-prop-val">Buena absorción oral. Metabolismo hepático por N-acetiltransferasa (NAT2). Acetiladores rápidos vs lentos. Penetra LCR, hueso, macrófagos.</div></div>
+      <div class="drug-prop"><div class="drug-prop-label">Profilaxis</div><div class="drug-prop-val">TIH (TB latente): 5 mg/kg/día × 6–9 meses</div></div>
+      <div class="drug-prop"><div class="drug-prop-label">Resistencia</div><div class="drug-prop-val">Mutación katG (↓ activación) o inhA (↓ afinidad). La más frecuente en resistencia.</div></div>
+      <div class="drug-prop"><div class="drug-prop-label">EA principales</div><div class="drug-prop-val">Neuropatía periférica (por depleción vit. B6), hepatotoxicidad, lupus farmacológico, convulsiones (sobredosis)</div></div>
+    </div>
+    <div class="analogy" style="margin-top:0.75rem;">La INH es como un agente encubierto: el bacilo la "activa" pensando que es inofensiva, pero una vez activa destruye la fábrica de su pared celular. Si el bacilo muta la "puerta de entrada" (KatG), el agente nunca entra = resistencia.</div>
+  </div>
+
+  <!-- RIFAMPICINA -->
+  <div class="drug-card">
+    <div class="drug-header">
+      <span class="drug-name">Rifampicina</span>
+      <span class="drug-abbrev">R (RIF)</span>
+      <span class="tag tag-green">Bactericida</span>
+      <span class="tag tag-orange">Esterilizante</span>
+    </div>
+    <div class="drug-grid">
+      <div class="drug-prop"><div class="drug-prop-label">Mecanismo</div><div class="drug-prop-val">Inhibe la ARN polimerasa ADN-dependiente bacteriana (subunidad β, gen rpoB) → bloquea transcripción. No afecta la ARN polimerasa humana.</div></div>
+      <div class="drug-prop"><div class="drug-prop-label">Dosis adulto</div><div class="drug-prop-val">10 mg/kg/día (máx. 600 mg/día) oral en ayunas (1 h antes o 2 h después de comer)</div></div>
+      <div class="drug-prop"><div class="drug-prop-label">Farmacocinética</div><div class="drug-prop-val">Excelente biodisponibilidad oral. Potente inductor del CYP450 (3A4, 2C9, 2C19). Elimina orina/heces/sudor de color naranja-rojizo. Penetra macrófagos, LCR, hueso.</div></div>
+      <div class="drug-prop"><div class="drug-prop-label">Espectro</div><div class="drug-prop-val">Amplio: TB, lepra, brucelosis, legionella, SAMS (endocarditis como adyuvante), meningococo (profilaxis)</div></div>
+      <div class="drug-prop"><div class="drug-prop-label">Resistencia</div><div class="drug-prop-val">Mutación rpoB → marcador de MDR (resistencia a RIF = presumir MDR)</div></div>
+      <div class="drug-prop"><div class="drug-prop-label">EA principales</div><div class="drug-prop-val">Hepatotoxicidad, coloración naranja de fluidos (normal, avisar al paciente), síndrome gripal (si intermitente), trombocitopenia, nefritis intersticial</div></div>
+    </div>
+    <div class="analogy" style="margin-top:0.75rem;">La RIF es como cortar el sistema de comunicación del bacilo: bloquea la "fotocopiadora" del ARN. Sin poder leer su propio ADN, no puede fabricar proteínas y muere. Es el fármaco esterilizante más importante: mata bacilos latentes y semi-activos.</div>
+  </div>
+
+  <!-- PIRAZINAMIDA -->
+  <div class="drug-card">
+    <div class="drug-header">
+      <span class="drug-name">Pirazinamida</span>
+      <span class="drug-abbrev">Z (PZA)</span>
+      <span class="tag tag-orange">Bactericida pH ácido</span>
+      <span class="tag tag-orange">Esterilizante</span>
+    </div>
+    <div class="drug-grid">
+      <div class="drug-prop"><div class="drug-prop-label">Mecanismo</div><div class="drug-prop-val">Prodroga → convertida a ácido pirazinoico por pirazinamidasa bacteriana → activa SOLO en medio ácido (pH &lt;6). Inhibe síntesis de ácidos grasos (FAS I) y altera el potencial de membrana.</div></div>
+      <div class="drug-prop"><div class="drug-prop-label">Dosis adulto</div><div class="drug-prop-val">25–30 mg/kg/día (máx. 2 g/día) oral</div></div>
+      <div class="drug-prop"><div class="drug-prop-label">Clave clínica</div><div class="drug-prop-val">SOLO se usa los primeros 2 meses (fase intensiva). Sin PZA el tratamiento duraría 9 meses en vez de 6.</div></div>
+      <div class="drug-prop"><div class="drug-prop-label">Resistencia</div><div class="drug-prop-val">Mutación pncA (pirazinamidasa). Sin prueba de sensibilidad fácil (la MIC en lab. es difícil de determinar).</div></div>
+      <div class="drug-prop"><div class="drug-prop-label">EA principales</div><div class="drug-prop-val">Hiperuricemia/artralgia gotosa (inhibe excreción de urato), hepatotoxicidad (la más grave de los 4), fotosensibilidad, náuseas</div></div>
+    </div>
+    <div class="analogy" style="margin-top:0.75rem;">La PZA es el especialista en ambientes ácidos: solo funciona dentro del fagolisosoma del macrófago (pH ácido). Es el único que puede matar los bacilos atrapados ahí dentro. Sin él, esos bacilos sobrevivirían los 2 primeros meses y causarían recaída.</div>
+  </div>
+
+  <!-- ETAMBUTOL -->
+  <div class="drug-card">
+    <div class="drug-header">
+      <span class="drug-name">Etambutol</span>
+      <span class="drug-abbrev">E (EMB)</span>
+      <span class="tag tag-blue">Bacteriostático</span>
+      <span class="tag tag-blue">Previene resistencia</span>
+    </div>
+    <div class="drug-grid">
+      <div class="drug-prop"><div class="drug-prop-label">Mecanismo</div><div class="drug-prop-val">Inhibe la arabinosiltransferasa (EmbB) → bloquea síntesis del arabinogalactano de la pared celular → altera la permeabilidad.</div></div>
+      <div class="drug-prop"><div class="drug-prop-label">Dosis adulto</div><div class="drug-prop-val">15–25 mg/kg/día (máx. 1.6 g/día) oral</div></div>
+      <div class="drug-prop"><div class="drug-prop-label">Rol en el esquema</div><div class="drug-prop-val">Se usa SOLO los primeros 2 meses como "acompañante": protege la INH y RIF de que surjan resistencias mientras la PZA hace su trabajo.</div></div>
+      <div class="drug-prop"><div class="drug-prop-label">Resistencia</div><div class="drug-prop-val">Mutación embB</div></div>
+      <div class="drug-prop"><div class="drug-prop-label">EA principales</div><div class="drug-prop-val">Neuritis óptica retrobulbar (↓ agudeza visual y discriminación del color rojo-verde, dosis-dependiente y reversible si se suspende a tiempo). Hiperuricemia leve.</div></div>
+    </div>
+    <div class="highlight red" style="margin-top:0.75rem;">
+      <strong>⚠ Neuritis óptica:</strong> antes de iniciar EMB: evaluar agudeza visual y visión de colores. Controlar mensualmente. SUSPENDER inmediatamente ante cualquier cambio visual. Recuperable si se detecta temprano.
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ 2ª LÍNEA ══════════════ -->
+<section id="segunda">
+  <div class="section-header">
+    <div class="section-icon">📦</div>
+    <h2>Fármacos de Segunda Línea</h2>
+  </div>
+  <p>Se usan en MDR-TB, XDR-TB, intolerancia a fármacos de 1ª línea, o resistencias específicas.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Grupo (OMS)</th><th>Fármaco</th><th>Mecanismo / Acción</th><th>EA clave</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="tag tag-green">Grupo A</span> Prioritarios MDR</td>
+          <td class="bold-td">Levofloxacina / Moxifloxacina</td>
+          <td>Inhiben ADN girasa y topoisomerasa IV → bactericidas</td>
+          <td>QT largo, tendinopatía, fotosensibilidad</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-green">Grupo A</span></td>
+          <td class="bold-td">Bedaquilina</td>
+          <td>Inhibe ATP sintasa micobacteriana → bactericida/esterilizante</td>
+          <td>QT largo (monitorear ECG), hepatotoxicidad</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-green">Grupo A</span></td>
+          <td class="bold-td">Linezolid</td>
+          <td>Inhibe síntesis proteica (subunidad 23S ribosomal, igual al oxazolidinona)</td>
+          <td>Mielosupresión, neuropatía periférica, neuropatía óptica</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-orange">Grupo B</span></td>
+          <td class="bold-td">Clofazimina</td>
+          <td>Se une a ADN → inhibe respiración micobacteriana</td>
+          <td>Pigmentación piel/conjuntiva (rosada-marrón), ictiosis</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-orange">Grupo B</span></td>
+          <td class="bold-td">Cicloserina / Terizidona</td>
+          <td>Inhibe síntesis de pared (bloquea D-alanina racemasa)</td>
+          <td>Neurotoxicidad: convulsiones, psicosis, depresión. Dar piridoxina.</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-blue">Grupo C</span></td>
+          <td class="bold-td">Etionamida / Protionamida</td>
+          <td>Análogo de INH → inhibe síntesis de ácidos micólicos</td>
+          <td>Hepatotoxicidad, intolerancia GI severa, hipotiroidismo</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-blue">Grupo C</span></td>
+          <td class="bold-td">Amikacina / Kanamicina</td>
+          <td>Aminoglucósido → inhibe síntesis proteica (30S)</td>
+          <td>Ototoxicidad (irreversible), nefrotoxicidad. Solo IV/IM.</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-blue">Grupo C</span></td>
+          <td class="bold-td">Capreomicina</td>
+          <td>Péptido cíclico → inhibe síntesis proteica</td>
+          <td>Ototoxicidad, nefrotoxicidad (similar a aminoglucósidos)</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-blue">Grupo C</span></td>
+          <td class="bold-td">Delamanid</td>
+          <td>Nitroimidazol → inhibe síntesis de ácidos micólicos (metoxi y keto)</td>
+          <td>QT largo, náuseas</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-blue">Grupo C</span></td>
+          <td class="bold-td">Ácido p-aminosalicílico (PAS)</td>
+          <td>Análogo PABA → inhibe síntesis de folato y captación de hierro</td>
+          <td>Intolerancia GI severa, hepatotoxicidad, hipotiroidismo</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="highlight">
+    <strong>Clasificación OMS (2022):</strong> Grupo A = siempre incluir (levo/moxi + bedaquilina + linezolid). Grupo B = añadir si se necesita completar el esquema. Grupo C = solo si no hay otras opciones.
+  </div>
+</section>
+
+<!-- ══════════════ ESQUEMAS ══════════════ -->
+<section id="esquemas">
+  <div class="section-header">
+    <div class="section-icon">📋</div>
+    <h2>Esquemas de Tratamiento</h2>
+  </div>
+
+  <h3>Esquema Estándar — TB Sensible (DS-TB)</h3>
+  <div class="esquema-box">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:0.85rem;color:var(--accent);margin-bottom:1rem;">
+      <strong>2HRZE / 4HR</strong> — Total: 6 meses
+    </div>
+    <div class="fase-bar">
+      <div class="fase-label">FASE INTENSIVA<br>2 meses</div>
+      <div class="fase-content">
+        <strong>H + R + Z + E</strong> (Isoniazida + Rifampicina + Pirazinamida + Etambutol)<br>
+        <span style="font-size:0.82rem;color:var(--text-muted);">Objetivo: eliminar la mayor carga bacilar posible, cortar la transmisión, erradicar bacilos intracelulares (PZA)</span>
+      </div>
+    </div>
+    <div class="fase-bar">
+      <div class="fase-label orange">FASE CONTINUACIÓN<br>4 meses</div>
+      <div class="fase-content">
+        <strong>H + R</strong> (Isoniazida + Rifampicina)<br>
+        <span style="font-size:0.82rem;color:var(--text-muted);">Objetivo: eliminar bacilos persistentes / latentes, prevenir recaída</span>
+      </div>
+    </div>
+    <div style="margin-top:1rem;font-size:0.88rem;">
+      <strong>Administración:</strong> diaria, en ayunas, bajo supervisión directa (DOTS/TDO — Tratamiento Directamente Observado).<br>
+      <strong>Conversión de esputo:</strong> esperar cultivo negativo al 2° mes. Si sigue positivo → sospechar resistencia o mala adherencia.
+    </div>
+  </div>
+
+  <h3>Formas Extrapulmonares — Modificaciones</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Forma clínica</th><th>Esquema</th><th>Duración total</th><th>Observaciones</th></tr></thead>
+      <tbody>
+        <tr><td class="bold-td">TB pulmonar sin cavidad (baciloscopia neg.)</td><td>2HRZE / 4HR</td><td>6 meses</td><td>Estándar igual</td></tr>
+        <tr><td class="bold-td">TB pulmonar con cavidad / baciloscopia +</td><td>2HRZE / 4HR</td><td>6 meses (algunos guías: 9 m si esputo + al 2° mes)</td><td>Mayor carga bacilar</td></tr>
+        <tr><td class="bold-td">TB meníngea</td><td>2HRZE / 7–10HR</td><td>9–12 meses</td><td>+ Dexametasona IV → ↓ mortalidad. No usar EMB (mala penetración LCR).</td></tr>
+        <tr><td class="bold-td">TB osteoarticular</td><td>2HRZE / 7HR</td><td>9–12 meses</td><td>Mal de Pott (columna): 12 meses mínimo</td></tr>
+        <tr><td class="bold-td">TB pericárdica</td><td>2HRZE / 4HR</td><td>6 meses</td><td>+ Prednisona → ↓ pericarditis constrictiva</td></tr>
+        <tr><td class="bold-td">TB diseminada / miliar</td><td>2HRZE / 4HR</td><td>6 meses (9–12 si meningitis)</td><td>Hospitalizar; buscar HIV</td></tr>
+        <tr><td class="bold-td">TB en niños (&lt;15 años)</td><td>2HRZ / 4HR (sin EMB)</td><td>6 meses</td><td>Sin EMB (difícil monitorear visión). Ajustar dosis por peso.</td></tr>
+        <tr><td class="bold-td">TB latente (infección sin enfermedad)</td><td>INH 5 mg/kg/día</td><td>6–9 meses</td><td>O RIF 10 mg/kg/día × 4 m; o RIF+INH × 3 m</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="highlight orange">
+    <strong>DOTS / TDO:</strong> El Tratamiento Directamente Observado (alguien ve al paciente tomar la pastilla) es la estrategia de la OMS para garantizar adherencia y prevenir resistencia. Argentina lo implementa en los CAPS y hospitales públicos de forma gratuita y obligatoria por ley.
+  </div>
+
+  <h3>Dosis de los 4 fármacos en el esquema estándar</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Fármaco</th><th>Dosis diaria adulto</th><th>Dosis diaria niño</th><th>Presentación</th></tr></thead>
+      <tbody>
+        <tr><td class="bold-td">Isoniazida (H)</td><td>5 mg/kg (máx. 300 mg)</td><td>10 mg/kg (máx. 300 mg)</td><td>Comp. 100, 300 mg</td></tr>
+        <tr><td class="bold-td">Rifampicina (R)</td><td>10 mg/kg (máx. 600 mg)</td><td>15 mg/kg (máx. 600 mg)</td><td>Comp/cáps. 150, 300 mg; suspensión</td></tr>
+        <tr><td class="bold-td">Pirazinamida (Z)</td><td>25 mg/kg (máx. 2 g)</td><td>35 mg/kg (máx. 2 g)</td><td>Comp. 500 mg</td></tr>
+        <tr><td class="bold-td">Etambutol (E)</td><td>15–20 mg/kg (máx. 1.6 g)</td><td>No recomendado &lt;5 años</td><td>Comp. 400 mg</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Argentina:</strong> Existen combinaciones de dosis fija (CDF): Rimcure® (RHZ 150/75/400) y Rimstar® (RHZE 150/75/400/275) para fase intensiva. Facilitan la adherencia y evitan monoterapias accidentales.</p>
+</section>
+
+<!-- ══════════════ RETRATAMIENTO ══════════════ -->
+<section id="retratamiento">
+  <div class="section-header">
+    <div class="section-icon">🔁</div>
+    <h2>Retratamiento</h2>
+  </div>
+
+  <h3>¿Cuándo se indica retratamiento?</h3>
+  <div class="grid2">
+    <div class="card card-red">
+      <h4>Recaída</h4>
+      <p>Paciente que completó tratamiento y se curó, pero vuelve a enfermar (cultivo positivo nuevamente). Puede ser la misma cepa (verdadera recaída) o una nueva infección.</p>
+    </div>
+    <div class="card card-orange">
+      <h4>Fracaso terapéutico</h4>
+      <p>Cultivo de esputo sigue positivo al 5° mes o después, a pesar de tratamiento supervisado. Implica selección de resistencia → buscar MDR urgente.</p>
+    </div>
+    <div class="card card-blue">
+      <h4>Abandono y retorno</h4>
+      <p>Paciente que interrumpió tratamiento ≥2 meses consecutivos y regresa. Retomar tratamiento según tiempo transcurrido y estado de cultivo.</p>
+    </div>
+    <div class="card">
+      <h4>Paciente nunca tratado con cultivo resistente</h4>
+      <p>TB primaria resistente → esquema según antibiograma.</p>
+    </div>
+  </div>
+
+  <h3>Esquema de Retratamiento Clásico (OMS anterior)</h3>
+  <div class="esquema-box">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:0.85rem;color:var(--accent2);margin-bottom:1rem;">
+      <strong>2SHRZE / 1HRZE / 5HRE</strong> — Total: 8 meses<br>
+      <span style="font-size:0.8rem;color:var(--text-muted);">(S = Estreptomicina)</span>
+    </div>
+    <div class="fase-bar">
+      <div class="fase-label orange">FASE 1<br>2 meses</div>
+      <div class="fase-content"><strong>S + H + R + Z + E</strong> — Estreptomicina + los 4 estándar</div>
+    </div>
+    <div class="fase-bar">
+      <div class="fase-label orange">FASE 2<br>1 mes</div>
+      <div class="fase-content"><strong>H + R + Z + E</strong> — Sin estreptomicina</div>
+    </div>
+    <div class="fase-bar">
+      <div class="fase-label orange">FASE 3<br>5 meses</div>
+      <div class="fase-content"><strong>H + R + E</strong> — Sin PZA ni estreptomicina</div>
+    </div>
+    <div class="highlight red" style="margin-top:1rem;">
+      <strong>OMS 2022:</strong> Ya NO recomienda el esquema estándar de retratamiento con estreptomicina porque no mejora los resultados y puede enmascarar MDR. Ante fracaso o recaída: hacer prueba de sensibilidad rápida (Xpert MTB/RIF) y tratar según resultado. Si MDR confirmado → esquema MDR.
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ MDR/XDR ══════════════ -->
+<section id="resistencia">
+  <div class="section-header">
+    <div class="section-icon">🛡</div>
+    <h2>TB Resistente — MDR y XDR</h2>
+  </div>
+
+  <h3>Definiciones</h3>
+  <div class="grid2">
+    <div class="card card-orange">
+      <h4>MDR-TB (Multi Drug Resistant)</h4>
+      <p>Resistencia a <strong>Isoniazida + Rifampicina</strong> como mínimo (los 2 fármacos más potentes del esquema estándar).</p>
+      <p>Prevalencia global: ~3.4% de casos nuevos, ~18% de tratados previamente.</p>
+    </div>
+    <div class="card card-red">
+      <h4>Pre-XDR-TB</h4>
+      <p>MDR + resistencia a <strong>cualquier fluoroquinolona</strong> (levofloxacina o moxifloxacina). Definición revisada OMS 2021.</p>
+    </div>
+    <div class="card card-purple">
+      <h4>XDR-TB (Extensively Drug Resistant)</h4>
+      <p>MDR + resistencia a <strong>fluoroquinolonas + al menos 1 de: bedaquilina o linezolid</strong>. Definición OMS 2021 (revisada).</p>
+    </div>
+    <div class="card card-red">
+      <h4>Monorresistente / Polirresistente</h4>
+      <p>Resistencia a <strong>1 solo fármaco</strong> (ej. solo INH) o a ≥2 fármacos pero sin cumplir criterio MDR.</p>
+    </div>
+  </div>
+
+  <div class="analogy">
+    MDR es como una cerradura que resistió las dos llaves maestras (INH y RIF). XDR es como si además la cerradura resistiera las llaves de repuesto de emergencia (fluoroquinolonas + bedaquilina/linezolid). Abrir esa puerta requiere herramientas especializadas, larguísimas y costosísimas.
+  </div>
+
+  <h3>Diagnóstico de Resistencia — Métodos Rápidos</h3>
+  <div class="grid2">
+    <div class="card card-green">
+      <h4>Xpert MTB/RIF (GeneXpert)</h4>
+      <p>PCR en tiempo real. En 2 horas detecta M. tuberculosis y mutaciones en rpoB (resistencia a RIF). Sensibilidad ~90%, especificidad ~99% en baciloscopia +. Recomendado como diagnóstico inicial por OMS.</p>
+    </div>
+    <div class="card card-blue">
+      <h4>Xpert MTB/RIF Ultra</h4>
+      <p>Versión mejorada: mayor sensibilidad en paucibacilares y muestras extra-pulmonares. Detecta hasta 15 copias de ADN.</p>
+    </div>
+    <div class="card">
+      <h4>Línea de sondas (LPA - GenoType)</h4>
+      <p>Detecta resistencia a INH (katG, inhA) y FQ en 5 horas. Útil para diagnóstico de pre-XDR directo.</p>
+    </div>
+    <div class="card card-orange">
+      <h4>Cultivo + antibiograma</h4>
+      <p>Gold standard para resistencia completa. Medio sólido (Lowenstein-Jensen): 6–8 semanas. Medio líquido (MGIT): 1–3 semanas. Imprescindible para MDR/XDR.</p>
+    </div>
+  </div>
+
+  <h3>Esquema MDR-TB (OMS 2022)</h3>
+  <div class="esquema-box">
+    <p style="font-family:'JetBrains Mono',monospace;font-size:0.83rem;color:var(--accent5);margin-bottom:1rem;">
+      <strong>Esquema corto BPaL/BPaLM</strong> — 6 meses (nueva recomendación OMS)
+    </p>
+    <div class="fase-bar">
+      <div class="fase-label purple">6 MESES</div>
+      <div class="fase-content">
+        <strong>B + Pa + L ± M</strong><br>
+        <span style="font-size:0.85rem;">Bedaquilina + Pretomanid + Linezolid ± Moxifloxacina</span><br>
+        <span style="font-size:0.8rem;color:var(--text-muted);">Indicado en MDR confirmado sin resistencia a fluoroquinolonas (agregar Moxi) o con resistencia (sin Moxi)</span>
+      </div>
+    </div>
+    <p style="margin-top:1rem;font-family:'JetBrains Mono',monospace;font-size:0.83rem;color:var(--accent2);">
+      <strong>Esquema largo clásico</strong> — 18–20 meses (cuando BPaL no disponible)
+    </p>
+    <div class="fase-bar">
+      <div class="fase-label orange">6 meses</div>
+      <div class="fase-content"><strong>Bedaquilina + Levofloxacina/Moxifloxacina + Cicloserina + Clofazimina + Z</strong> (si sensible)</div>
+    </div>
+    <div class="fase-bar">
+      <div class="fase-label orange">12–14 meses</div>
+      <div class="fase-content"><strong>Levofloxacina/Moxifloxacina + Cicloserina + Clofazimina</strong></div>
+    </div>
+  </div>
+
+  <h3>Esquema XDR-TB</h3>
+  <div class="card card-red">
+    <p>Sumamente complejo, individualizado según antibiograma. BPaL sin moxifloxacina (si resistente a FQ). Se requiere centro especializado. Duración: 24 meses. Tasas de éxito: 60–70% con nuevos regímenes. <strong>Bedaquilina + Linezolid + Pretomanid</strong> son el núcleo.</p>
+  </div>
+
+  <h3>Resistencia a Isoniazida sola (Hr-TB)</h3>
+  <div class="card card-blue">
+    <p>Frecuente (~10% de TB). Esquema: <strong>6 meses de RZE + Levofloxacina</strong> (sin INH). La rifampicina sola mantiene buena eficacia.</p>
+  </div>
+
+  <h3>Monitoreo durante tratamiento MDR</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Control</th><th>Frecuencia</th></tr></thead>
+      <tbody>
+        <tr><td class="bold-td">Cultivo de esputo</td><td>Mensual hasta 2 negativos consecutivos; luego cada 3 meses</td></tr>
+        <tr><td class="bold-td">ECG (QTc — bedaquilina, FQ, clofazimina)</td><td>Basal, al mes 1, luego cada 3 meses</td></tr>
+        <tr><td class="bold-td">Hemograma (linezolid)</td><td>Mensual</td></tr>
+        <tr><td class="bold-td">Función hepática</td><td>Basal, al mes 1, luego cada 3 meses</td></tr>
+        <tr><td class="bold-td">Función renal + potasio (aminoglucósidos si se usan)</td><td>Mensual</td></tr>
+        <tr><td class="bold-td">Agudeza visual (linezolid, etambutol)</td><td>Mensual</td></tr>
+        <tr><td class="bold-td">Audiometría (si aminoglucósidos)</td><td>Mensual</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ══════════════ EFECTOS ADVERSOS ══════════════ -->
+<section id="adversos">
+  <div class="section-header">
+    <div class="section-icon">⚠</div>
+    <h2>Efectos Adversos — Tabla Completa con Manejo</h2>
+  </div>
+
+  <div class="analogy">
+    Recordar los EA de los 4 fármacos es clave: si el paciente tiene náuseas y vómitos, tal vez toleres seguir. Si tiene ictericia, paras todo. Si pierde visión, paras el EMB ya. El manejo rápido de los EA salva el tratamiento.
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Fármaco</th><th>Efecto Adverso</th><th>Mecanismo</th><th>Manejo</th><th>¿Suspender?</th></tr></thead>
+      <tbody>
+        <tr>
+          <td rowspan="5" class="bold-td" style="vertical-align:middle;">Isoniazida (H)</td>
+          <td>Neuropatía periférica (parestesias, ardor pies)</td>
+          <td>Depleción de vitamina B6 (piridoxina) por inhibición competitiva</td>
+          <td>Dar <strong>piridoxina 25–50 mg/día</strong> preventiva (siempre en: HIV, DM, embarazo, alcohólicos, desnutridos)</td>
+          <td>No si se da piridoxina; sí si severa</td>
+        </tr>
+        <tr>
+          <td>Hepatotoxicidad (↑ transaminasas)</td>
+          <td>Metabolito tóxico (acetilhidrazina) → necrosis hepatocelular. Mayor en acetiladores lentos.</td>
+          <td>Monitorear TGO/TGP basales y mensual. Si TGP &gt;3× LSN con síntomas o &gt;5× sin síntomas → <strong>suspender H</strong></td>
+          <td>Sí si criterios anteriores</td>
+        </tr>
+        <tr>
+          <td>Lupus farmacológico</td>
+          <td>Autoanticuerpos inducidos por fármaco. ANAs positivos.</td>
+          <td>Suspender INH → remisión espontánea</td>
+          <td>Sí</td>
+        </tr>
+        <tr>
+          <td>Convulsiones (sobredosis / epilépticos)</td>
+          <td>Bloqueo de síntesis de GABA (inhibe glutamato descarboxilasa)</td>
+          <td>Piridoxina IV alta dosis (antiepiléptico específico en intoxicación por INH)</td>
+          <td>Solo en sobredosis</td>
+        </tr>
+        <tr>
+          <td>Hiperuricemia</td>
+          <td>Inhibe excreción renal de urato</td>
+          <td>Monitoreo; alopurinol si gota</td>
+          <td>No</td>
+        </tr>
+        <tr>
+          <td rowspan="4" class="bold-td" style="vertical-align:middle;">Rifampicina (R)</td>
+          <td>Coloración naranja de orina/esputo/lágrimas/sudor</td>
+          <td>Excreción del metabolito coloreado</td>
+          <td><strong>Avisar al paciente que es normal e inofensivo.</strong> Manchará lentes blandas de contacto.</td>
+          <td>No</td>
+        </tr>
+        <tr>
+          <td>Hepatotoxicidad</td>
+          <td>Hepatitis colestásica o citolítica</td>
+          <td>Mismo criterio que INH. Monitorear hepatograma.</td>
+          <td>Sí si criterios</td>
+        </tr>
+        <tr>
+          <td>Síndrome gripal (fiebre, escalofríos, mialgias)</td>
+          <td>Reacción inmune. Más frecuente con dosificación intermitente.</td>
+          <td>Cambiar a dosificación diaria</td>
+          <td>Generalmente no</td>
+        </tr>
+        <tr>
+          <td>Inducción CYP450 → múltiples interacciones</td>
+          <td>Induce CYP3A4, 2C9, 2C19, glucuronosiltransferasas</td>
+          <td>Revisar TODOS los fármacos del paciente. Ver sección interacciones.</td>
+          <td>No, pero ajustar otros fármacos</td>
+        </tr>
+        <tr>
+          <td rowspan="3" class="bold-td" style="vertical-align:middle;">Pirazinamida (Z)</td>
+          <td>Hiperuricemia / artralgia gotosa</td>
+          <td>Inhibe secreción tubular de urato → ↑ ácido úrico sérico</td>
+          <td>Analgésicos (AINEs) para artralgia; rara vez gota franca. Alopurinol <strong>NO</strong> es efectivo porque el mecanismo es diferente.</td>
+          <td>Solo si gota aguda severa</td>
+        </tr>
+        <tr>
+          <td><strong>Hepatotoxicidad</strong> (el más hepatotóxico)</td>
+          <td>Hepatitis tóxica dosis-dependiente</td>
+          <td>Mismo criterio que INH. Es el que más hepatotoxicidad produce de los 4.</td>
+          <td>Sí si criterios</td>
+        </tr>
+        <tr>
+          <td>Fotosensibilidad</td>
+          <td>Depósito de metabolito en piel</td>
+          <td>Protector solar; evitar exposición prolongada</td>
+          <td>No</td>
+        </tr>
+        <tr>
+          <td rowspan="2" class="bold-td" style="vertical-align:middle;">Etambutol (E)</td>
+          <td><strong>Neuritis óptica retrobulbar</strong></td>
+          <td>Quelación de zinc → daño al nervio óptico. Dosis-dependiente (raro con 15 mg/kg; frecuente con 25 mg/kg)</td>
+          <td>Evaluar visión basal. Controlar mensual. <strong>Suspender inmediatamente</strong> ante cualquier cambio visual. Recuperación si se suspende temprano; irreversible si se demora.</td>
+          <td>SÍ inmediatamente</td>
+        </tr>
+        <tr>
+          <td>Hiperuricemia leve</td>
+          <td>Similar a PZA (menor magnitud)</td>
+          <td>Monitoreo; raramente clínico</td>
+          <td>No</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Hepatotoxicidad — Protocolo General</h3>
+  <div class="highlight red">
+    <p><strong>Criterios para suspender TODOS los hepatotóxicos (H, R, Z):</strong></p>
+    <ul>
+      <li>TGP/ALT &gt; 3× LSN <strong>con síntomas</strong> (náuseas, ictericia, dolor abdominal)</li>
+      <li>TGP/ALT &gt; 5× LSN <strong>sin síntomas</strong></li>
+      <li>Bilirrubina &gt; 3 mg/dL</li>
+    </ul>
+    <p style="margin-top:0.75rem;"><strong>Reintroducción secuencial</strong> (cuando normalicen las transaminasas):</p>
+    <ol>
+      <li>Día 1: Rifampicina sola × 1 semana → controlar transaminasas</li>
+      <li>Día 8: Agregar INH → controlar transaminasas</li>
+      <li>Día 15: Agregar PZA (si se tolera) → controlar transaminasas</li>
+    </ol>
+    <p>Si el culpable es PZA → esquema sin PZA por 9 meses total.</p>
+  </div>
+
+  <h3>EA de Fármacos de 2ª Línea — Claves</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Fármaco</th><th>EA más importante</th><th>Monitoreo</th></tr></thead>
+      <tbody>
+        <tr><td class="bold-td">Fluoroquinolonas</td><td>Prolongación QT, tendinopatía (rotura tendón de Aquiles), fotosensibilidad</td><td>ECG basal y mensual; no en niños en crecimiento</td></tr>
+        <tr><td class="bold-td">Bedaquilina</td><td>Prolongación QT (sinérgico con FQ y clofazimina); hepatotoxicidad</td><td>ECG mensual; QTc > 500 ms → suspender</td></tr>
+        <tr><td class="bold-td">Linezolid</td><td>Mielosupresión (anemia, trombocitopenia), neuropatía periférica, neuropatía óptica</td><td>Hemograma semanal las primeras 4 sem; luego mensual; fondo de ojo</td></tr>
+        <tr><td class="bold-td">Amikacina / Kanamicina</td><td>Ototoxicidad (coclear > vestibular, irreversible), nefrotoxicidad</td><td>Audiometría mensual; creatinina semanal; monitorear niveles</td></tr>
+        <tr><td class="bold-td">Cicloserina</td><td>Neurotoxicidad (convulsiones, psicosis, depresión)</td><td>Evaluación neurológica mensual; dar piridoxina 100 mg/día</td></tr>
+        <tr><td class="bold-td">Clofazimina</td><td>Pigmentación rosada-marrón de piel (reversible en meses/años), ictiosis, QT largo</td><td>Avisar al paciente; ECG mensual</td></tr>
+        <tr><td class="bold-td">Pretomanid</td><td>Hepatotoxicidad, neuropatía periférica, acné</td><td>Hepatograma mensual</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ══════════════ INTERACCIONES ══════════════ -->
+<section id="interacciones">
+  <div class="section-header">
+    <div class="section-icon">🔗</div>
+    <h2>Interacciones Farmacológicas Importantes</h2>
+  </div>
+
+  <div class="highlight orange">
+    <strong>La Rifampicina es la reina de las interacciones.</strong> Es el inductor enzimático más potente de la práctica clínica. Induce: CYP3A4, CYP2C9, CYP2C19, CYP2B6, glucuronosiltransferasas, P-glicoproteína. Puede reducir hasta en un 90% los niveles de algunos fármacos.
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Fármaco afectado</th><th>Interacción con RIF</th><th>Consecuencia</th><th>Manejo</th></tr></thead>
+      <tbody>
+        <tr><td class="bold-td">Anticonceptivos hormonales (estrógenos/progestágenos)</td><td>↑ metabolismo → ↓ niveles</td><td>Fallo anticonceptivo → embarazo no planificado</td><td>Usar <strong>método de barrera adicional</strong> durante todo el tratamiento</td></tr>
+        <tr><td class="bold-td">ARVs (TARV): Inhibidores de Proteasa (IP) e INNTI (excepto efavirenz)</td><td>↑ metabolismo → ↓ niveles antivirales</td><td>Fracaso virológico, resistencia HIV</td><td>Preferir <strong>Efavirenz-based</strong> o usar Rifabutina (en lugar de RIF) con IP</td></tr>
+        <tr><td class="bold-td">Warfarina</td><td>↑ metabolismo de warfarina → ↓ anticoagulación</td><td>Trombosis (INR subterapéutico)</td><td>Aumentar dosis warfarina; controlar INR muy frecuente. Al finalizar RIF: reducir warfarina.</td></tr>
+        <tr><td class="bold-td">Corticoides (prednisona, dexametasona)</td><td>↑ metabolismo</td><td>↓ efecto antiinflamatorio/inmunosupresor</td><td>Aumentar dosis GC hasta 2×. Importante en TB + meningitis o TB + trasplantado.</td></tr>
+        <tr><td class="bold-td">Ciclosporina / Tacrolimus</td><td>↑↑ metabolismo</td><td>Rechazo de trasplante por niveles insuficientes</td><td>Aumentar dosis hasta 3–5×; monitoreo de niveles séricos</td></tr>
+        <tr><td class="bold-td">Metadona</td><td>↑ metabolismo</td><td>Síndrome de abstinencia a opiáceos</td><td>Aumentar dosis de metadona; vigilar clínicamente</td></tr>
+        <tr><td class="bold-td">Fluconazol / Azoles</td><td>↑ metabolismo del azol</td><td>Fracaso del antifúngico</td><td>Usar dosis altas o considerar anfotericina B</td></tr>
+        <tr><td class="bold-td">Inhibidores de bomba de protones (omeprazol)</td><td>↑ metabolismo → ↓ niveles</td><td>Menor protección gástrica</td><td>Puede requerir ajuste de dosis</td></tr>
+        <tr><td class="bold-td">Digoxina</td><td>↑ P-gp y metabolismo</td><td>↓ niveles de digoxina</td><td>Monitorear niveles séricos de digoxina</td></tr>
+        <tr><td class="bold-td">Dolutegravir / Bictegravir (inhibidores de integrasa)</td><td>↑ metabolismo</td><td>↓ niveles antirretrovirales</td><td>Usar Dolutegravir 50 mg c/12h (en vez de c/24h) si es con RIF</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="highlight blue">
+    <strong>Rifabutina:</strong> Alternativa a Rifampicina con MENOR inducción enzimática (solo CYP3A4, no 2C9/2C19). Indicada cuando hay interacciones críticas que no se pueden manejar (especialmente con IP del HIV). Misma eficacia antituberculosa. Dosis: 300 mg/día (ajustar con ARVs).
+  </div>
+
+  <h3>Isoniazida — Interacciones relevantes</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Fármaco</th><th>Interacción</th><th>Manejo</th></tr></thead>
+      <tbody>
+        <tr><td class="bold-td">Fenitoína / Carbamazepina</td><td>INH inhibe CYP2C9 → ↑ niveles de antiepilépticos → toxicidad</td><td>Monitorear niveles de antiepiléptico; reducir dosis si necesario</td></tr>
+        <tr><td class="bold-td">Antiácidos (Al/Mg)</td><td>Quelación en intestino → ↓ absorción de INH</td><td>Dar INH 1h antes o 2h después del antiácido</td></tr>
+        <tr><td class="bold-td">Alcohol</td><td>↑ metabolismo hepático de INH hacia metabolito tóxico (acetilhidrazina)</td><td>Contraindicar el alcohol; mayor hepatotoxicidad</td></tr>
+        <tr><td class="bold-td">Tiramina (quesos, vino tinto, embutidos)</td><td>INH inhibe MAO y DAO → ↑ tiramina → síndrome tiramínico (HTA, cefalea, rubor)</td><td>Dieta baja en tiramina durante el tratamiento</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ══════════════ SITUACIONES ESPECIALES ══════════════ -->
+<section id="especiales">
+  <div class="section-header">
+    <div class="section-icon">🤰</div>
+    <h2>Situaciones Especiales: HIV y Embarazo</h2>
+  </div>
+
+  <h3>🔴 TB + HIV — Co-infección</h3>
+
+  <div class="highlight red">
+    <strong>La co-infección TB-HIV es la combinación más letal de dos enfermedades infecciosas.</strong> El HIV aumenta el riesgo de TB ×20–30. La TB acelera la progresión del HIV. Argentina tiene notificación obligatoria de ambas.
+  </div>
+
+  <div class="card card-red">
+    <h4>¿Cuándo iniciar TARV en TB-HIV?</h4>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>CD4</th><th>Momento de inicio del TARV</th></tr></thead>
+        <tbody>
+          <tr><td class="bold-td">&lt;50 céls/mm³</td><td>Lo antes posible, en las <strong>primeras 2 semanas</strong> del tratamiento TB (alta mortalidad sin TARV precoz)</td></tr>
+          <tr><td class="bold-td">50–200 céls/mm³</td><td>Dentro de las <strong>primeras 8 semanas</strong></td></tr>
+          <tr><td class="bold-td">&gt;200 céls/mm³</td><td>Puede esperarse hasta terminar la fase intensiva (2 meses)</td></tr>
+          <tr><td class="bold-td">TB meníngea (cualquier CD4)</td><td><strong>Demorar</strong> el TARV 4–8 semanas (riesgo de SIRI meníngeo grave)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card card-orange">
+    <h4>Síndrome Inflamatorio de Reconstitución Inmune (SIRI / IRIS)</h4>
+    <p>Al iniciar TARV en paciente con TB, la recuperación del sistema inmune puede generar una reacción inflamatoria exagerada contra los bacilos. Ocurre en las primeras semanas.</p>
+    <ul>
+      <li><strong>SIRI paradójico:</strong> el paciente empeora clínicamente a pesar de tratamiento efectivo (↑ fiebre, adenopatías, infiltrados pulmonares nuevos)</li>
+      <li><strong>SIRI desenmascarante:</strong> aparece TB oculta al recuperarse la inmunidad</li>
+      <li><strong>Manejo:</strong> no suspender ni TARV ni TB. AINEs para síntomas. En casos graves: prednisona 1.5 mg/kg/día × 2 semanas</li>
+    </ul>
+  </div>
+
+  <div class="card card-blue">
+    <h4>Interacción TB-HIV: Rifampicina con ARVs</h4>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>ARV</th><th>Compatibilidad con RIF</th><th>Alternativa/ajuste</th></tr></thead>
+        <tbody>
+          <tr><td class="bold-td">Efavirenz (INNTI)</td><td>✅ Compatible (aumentar a 800 mg en &gt;60 kg)</td><td>Primera elección</td></tr>
+          <tr><td class="bold-td">Dolutegravir (inhibidor integr.)</td><td>⚠ Ajuste necesario</td><td>DTG 50 mg c/12h (doble dosis) con RIF</td></tr>
+          <tr><td class="bold-td">Inhibidores de proteasa (lopinavir, atazanavir)</td><td>❌ Incompatible (niveles caen 75–90%)</td><td>Usar Rifabutina 150 mg 3×/sem con IP potenciado</td></tr>
+          <tr><td class="bold-td">Nevirapina (INNTI)</td><td>❌ No recomendado</td><td>Usar efavirenz</td></tr>
+          <tr><td class="bold-td">Raltegravir</td><td>⚠ Ajuste</td><td>RAL 400 mg c/12h con RIF (doble dosis)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card card-green">
+    <h4>Profilaxis con INH en HIV</h4>
+    <ul>
+      <li>Indicada en todos los HIV+ con PPD ≥5 mm o IGRA positivo (sin TB activa)</li>
+      <li>También considerar en HIV+ con CD4 &lt;200 aunque la prueba sea negativa (anergia)</li>
+      <li>Dosis: INH 5 mg/kg/día × 9 meses (o 6 meses) + piridoxina 25 mg/día</li>
+      <li>Alternativa: RIF × 4 meses o RIF+INH × 3 meses</li>
+    </ul>
+  </div>
+
+  <h3>🤰 TB en el Embarazo</h3>
+
+  <div class="highlight orange">
+    <strong>Principio fundamental:</strong> La TB no tratada en embarazo es MÁS peligrosa para la madre y el feto que el tratamiento antituberculoso. Siempre tratar.
+  </div>
+
+  <div class="card card-green">
+    <h4>Fármacos seguros en el embarazo</h4>
+    <div class="grid2">
+      <div>
+        <p><span class="tag tag-green">✅ SEGUROS</span></p>
+        <ul>
+          <li><strong>Isoniazida (H):</strong> Categoría C. Segura. Dar piridoxina 25–50 mg/día obligatoriamente.</li>
+          <li><strong>Rifampicina (R):</strong> Categoría C. Segura. Riesgo mínimo de hemorragia neonatal (dar vitamina K al RN).</li>
+          <li><strong>Etambutol (E):</strong> Categoría B. El más seguro. Monitorear visión.</li>
+        </ul>
+      </div>
+      <div>
+        <p><span class="tag tag-red">⚠ EVITAR / CONTRAINDICADOS</span></p>
+        <ul>
+          <li><strong>Pirazinamida (Z):</strong> Datos limitados. OMS dice que puede usarse (categoría C, teratogénica en animales con dosis altas). OPS/Argentina: precaución.</li>
+          <li><strong>Estreptomicina:</strong> ❌ Contraindicada. Ototoxicidad fetal irreversible (sordera congénita). Categoría D.</li>
+          <li><strong>Aminoglucósidos en gral:</strong> ❌ Contraindicados.</li>
+          <li><strong>Fluoroquinolonas:</strong> ❌ Contraindicadas (daño cartílago, artropatía fetal).</li>
+          <li><strong>Cicloserina:</strong> Evitar (datos insuficientes).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card card-blue">
+    <h4>Esquema recomendado en embarazo (OMS/Argentina)</h4>
+    <p><strong>2HRE / 7HR</strong> (sin PZA, sin estreptomicina) — 9 meses total.</p>
+    <p>Si se tolera PZA: <strong>2HRZE / 4HR</strong> — 6 meses (igual al estándar; OMS lo acepta).</p>
+    <p>Siempre agregar <strong>piridoxina 50 mg/día</strong>.</p>
+  </div>
+
+  <div class="card">
+    <h4>Lactancia</h4>
+    <ul>
+      <li>Los 4 fármacos pasan a la leche en concentraciones bajas → <strong>no contraindicada la lactancia</strong>.</li>
+      <li>No confiar en la leche materna para proteger al RN (concentraciones insuficientes para tratamiento).</li>
+      <li>Si la madre es bacilífera activa: separación temporal del RN hasta que sea no contagiosa (habitualmente 2–4 semanas de tratamiento).</li>
+      <li>Al RN: vacunar con BCG + profilaxis con INH × 3 meses → luego PPD; si negativo, completar BCG.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══════════════ FLASHCARDS ══════════════ -->
+<section id="flashcards">
+  <div class="section-header">
+    <div class="section-icon">🃏</div>
+    <h2>Flashcards</h2>
+  </div>
+
+  <div class="fc-controls">
+    <button class="fc-btn" onclick="shuffleCards()">🔀 Mezclar</button>
+    <button class="fc-btn" onclick="resetCards()">↺ Reiniciar</button>
+    <span class="fc-counter" id="fcCounter">1 / 32</span>
+  </div>
+  <div class="fc-progress"><div class="fc-progress-bar" id="fcBar" style="width:3.1%"></div></div>
+  <div class="flashcard-area">
+    <div class="flashcard" id="flashcard" onclick="flipCard()">
+      <div class="fc-face fc-front">
+        <div class="fc-label">Pregunta — Antituberculosos</div>
+        <div class="fc-question" id="fcQuestion"></div>
+        <div class="fc-hint">Tocá la tarjeta para ver la respuesta</div>
+      </div>
+      <div class="fc-face fc-back">
+        <div class="fc-label">Respuesta</div>
+        <div class="fc-answer" id="fcAnswer"></div>
+      </div>
+    </div>
+  </div>
+  <div class="fc-nav">
+    <button onclick="prevCard()">← Anterior</button>
+    <button onclick="nextCard()">Siguiente →</button>
+  </div>
+</section>
+
+</main>
+
+<script>
+function toggleTheme() { document.body.classList.toggle('light-mode'); }
+
+const obs = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); }), {threshold:0.05});
+document.querySelectorAll('section').forEach(s => obs.observe(s));
+
+const cards = [
+  { q:"¿Cuál es la sigla nemotécnica de los 4 fármacos de primera línea y qué significan?", a:"HRZE: H = Isoniazida, R = Rifampicina, Z = Pirazinamida, E = Etambutol. En inglés: RIPE (Rifampin, Isoniazid, Pyrazinamide, Ethambutol)." },
+  { q:"¿Por qué se necesitan mínimo 4 fármacos para tratar la TB?", a:"Porque M. tuberculosis tiene 3 poblaciones (activos, intracelulares ácidos, latentes) y cada fármaco actúa sobre una distinta. Además, usar solo 1 o 2 selecciona resistentes naturales. Con 4 fármacos la probabilidad de resistencia simultánea es ~10⁻²⁴." },
+  { q:"¿Cuál es el mecanismo de acción de la Isoniazida (H)?", a:"Inhibe la enoil-ACP reductasa (InhA) → bloquea síntesis de ácidos micólicos de la pared celular. Es una prodroga activada por KatG (catalasa-peroxidasa bacteriana). Si muta KatG → resistencia." },
+  { q:"¿Cuál es el mecanismo de acción de la Rifampicina (R)?", a:"Inhibe la ARN polimerasa ADN-dependiente bacteriana (subunidad β, gen rpoB) → bloquea la transcripción. No afecta la enzima humana. Resistencia por mutación rpoB (marcador de MDR)." },
+  { q:"¿Por qué la Pirazinamida (Z) solo se usa los primeros 2 meses?", a:"Porque solo es bactericida en medio ácido (pH <6), como el fagolisosoma del macrófago. Una vez que se elimina esa población bacteriana intracelular ácida (a los 2 meses), ya no tiene utilidad. Sin PZA el tratamiento duraría 9 meses en vez de 6." },
+  { q:"¿Cuál es el efecto adverso más importante del Etambutol y cómo se maneja?", a:"Neuritis óptica retrobulbar: ↓ agudeza visual y discriminación de colores rojo-verde. Es dosis-dependiente. Manejo: evaluar visión basal, controlar mensualmente, suspender inmediatamente ante cualquier cambio visual (reversible si se detecta temprano, irreversible si se demora)." },
+  { q:"¿Cuál es el esquema estándar de tratamiento de la TB sensible y su duración total?", a:"2HRZE / 4HR — Total 6 meses. Fase intensiva 2 meses (HRZE) + Fase de continuación 4 meses (HR). Administración diaria supervisada (DOTS/TDO)." },
+  { q:"¿Qué efecto adverso de la INH se previene con piridoxina y quiénes tienen mayor riesgo?", a:"Neuropatía periférica (por depleción de vitamina B6). Mayor riesgo: HIV+, DM, embarazo, alcohólicos, desnutridos, acetiladores lentos. Dosis preventiva: piridoxina 25–50 mg/día." },
+  { q:"¿Qué significa MDR-TB y cuáles son sus pilares de tratamiento actuales (OMS 2022)?", a:"MDR = resistencia a INH + RIF como mínimo. Esquema OMS 2022: BPaL(M) → Bedaquilina + Pretomanid + Linezolid ± Moxifloxacina, por 6 meses. O esquema largo de 18–20 meses si BPaL no disponible." },
+  { q:"¿Qué significa XDR-TB según la definición OMS 2021?", a:"MDR-TB + resistencia a fluoroquinolonas + al menos 1 de: bedaquilina o linezolid. Es la forma más resistente y difícil de tratar (éxito ~60–70% con nuevos regímenes)." },
+  { q:"¿Por qué la Rifampicina tiñe la orina de color naranja-rojizo y eso es peligroso?", a:"Por excreción del metabolito coloreado de la rifampicina. Es completamente inofensivo y normal. Pero el paciente debe ser avisado de antemano; de lo contrario abandona el tratamiento al asustarse. También tiñe lágrimas (mancha lentes de contacto blandas)." },
+  { q:"¿Cuándo se deben suspender TODOS los fármacos hepatotóxicos (H, R, Z)?", a:"TGP/ALT >3× LSN CON síntomas (náuseas, ictericia, dolor), o TGP/ALT >5× LSN sin síntomas, o bilirrubina >3 mg/dL. Luego: reintroducción secuencial (primero RIF, luego H, luego Z)." },
+  { q:"¿Cuál es la interacción más importante de la Rifampicina con los anticonceptivos?", a:"La RIF induce CYP3A4 → ↑ metabolismo de estrógenos y progestágenos → niveles insuficientes → fallo anticonceptivo y embarazo no planificado. Siempre agregar método de barrera durante todo el tratamiento." },
+  { q:"¿Qué es el síndrome SIRI/IRIS y cómo se maneja en TB-HIV?", a:"Síndrome Inflamatorio de Reconstitución Inmune: al iniciar TARV, la recuperación inmune genera reacción inflamatoria exagerada contra los bacilos TB. Manejo: no suspender TARV ni antituberculosos; AINEs para síntomas leves; en casos graves: prednisona 1.5 mg/kg/día × 2 semanas." },
+  { q:"¿Cuándo iniciar TARV en paciente con TB-HIV y CD4 <50 céls/mm³?", a:"Lo antes posible, dentro de las primeras 2 semanas del inicio del tratamiento antituberculoso. Demorar el TARV con CD4 tan bajo implica altísima mortalidad." },
+  { q:"¿Por qué la Estreptomicina está contraindicada en el embarazo?", a:"Causa ototoxicidad fetal irreversible (sordera congénita). Es el aminoglucósido que atraviesa la placenta y daña el VIII par craneal del feto. Categoría D. Nunca usar en embarazo." },
+  { q:"¿Qué fármaco antirretroviral es el de primera elección para combinar con Rifampicina en TB-HIV?", a:"Efavirenz (INNTI). Es el más compatible con RIF porque aunque RIF induce su metabolismo, se puede compensar aumentando la dosis (800 mg/día en pacientes >60 kg). Los inhibidores de proteasa son incompatibles con RIF." },
+  { q:"¿Qué es el Xpert MTB/RIF y qué detecta?", a:"Es una PCR en tiempo real que en 2 horas detecta: 1) ADN de M. tuberculosis (diagnóstico), y 2) mutaciones en el gen rpoB (resistencia a Rifampicina = marcador de MDR). Sensibilidad ~90%, especificidad ~99% en baciloscopia positiva." },
+  { q:"¿Por qué la Rifabutina es preferida sobre la Rifampicina en pacientes con inhibidores de proteasa (HIV)?", a:"Porque la Rifabutina es un inductor enzimático MUCHO más débil que la Rifampicina (solo induce CYP3A4, no 2C9 ni 2C19). Con los IP la Rifampicina reduce sus niveles hasta un 90% → fracaso virológico. La Rifabutina tiene mínima interacción." },
+  { q:"¿Cuál es el efecto adverso específico de la Pirazinamida que no tienen los otros 3 fármacos de primera línea?", a:"Hiperuricemia/artralgia gotosa: la PZA inhibe la secreción tubular renal de urato → ↑ ácido úrico sérico. Puede causar artralgia, aunque gota franca es rara. No responde a alopurinol (mecanismo diferente). Manejo: AINEs para artralgia." },
+  { q:"¿Cuál es la diferencia entre TB activa y TB latente, y cómo se trata la latente?", a:"TB activa: el bacilo está replicando, hay síntomas y el paciente es potencialmente contagioso. TB latente: el bacilo está dormido en granulomas, sin síntomas ni contagio. Tratamiento latente: INH 5 mg/kg/día × 6–9 meses (o RIF × 4 m, o RIF+INH × 3 m)." },
+  { q:"¿En qué forma de TB extrapulmonar está contraindicado el Etambutol y por qué?", a:"En la TB meníngea. El EMB tiene MALA penetración a través de la barrera hematoencefálica, por lo que no alcanza concentraciones terapéuticas en el LCR. No aporta beneficio y solo suma toxicidad ocular." },
+  { q:"¿Qué forma de TB extrapulmonar requiere prolongar el tratamiento a 9–12 meses?", a:"TB meníngea (9–12 meses) y TB osteoarticular (especialmente Mal de Pott: 12 meses mínimo). Las demás formas extrapulmonares generalmente se tratan con el esquema estándar de 6 meses." },
+  { q:"¿Cuál es el mecanismo de resistencia más frecuente a la Isoniazida?", a:"Mutación del gen katG → pierde actividad catalasa-peroxidasa → el bacilo no puede activar la INH (prodroga). La segunda mutación es en inhA (el blanco mismo de la INH)." },
+  { q:"¿Por qué los acetiladores lentos tienen mayor riesgo de hepatotoxicidad con INH?", a:"La INH se metaboliza en el hígado por N-acetiltransferasa (NAT2). Los acetiladores lentos acumulan más INH libre y más acetilhidrazina (el metabolito tóxico responsable de la hepatotoxicidad). Los acetiladores rápidos eliminan más rápido la INH (necesitan dosis mayores para TB en algunos esquemas)." },
+  { q:"¿Qué es el DOTS y por qué es fundamental en TB?", a:"DOTS (Directly Observed Therapy Short-course) o TDO (Tratamiento Directamente Observado): un responsable de salud ve al paciente tomar cada dosis. Estrategia OMS para garantizar adherencia, prevenir resistencia y cortar la transmisión. En Argentina es gratuito por ley en el sistema público." },
+  { q:"¿Cuál es el mecanismo de acción de la Bedaquilina?", a:"Inhibe la ATP sintasa micobacteriana (subunidad c). Bloquea la producción de energía del bacilo. Tiene actividad bactericida y esterilizante. EA principal: prolongación del QTc (monitorear ECG mensual). Es el fármaco clave del nuevo esquema MDR." },
+  { q:"¿Qué profilaxis se indica al recién nacido de madre con TB activa?", a:"1) BCG al nacer, 2) INH profiláctica × 3 meses. Luego: PPD/IGRA. Si negativo → completar vacunación BCG. Si positivo → investigar TB activa y tratar. Si la madre es bacilífera: separación temporal hasta que no sea contagiosa (habitualmente 2–4 semanas de tratamiento efectivo)." },
+  { q:"¿Qué interacción tiene la INH con alimentos ricos en tiramina?", a:"La INH inhibe la MAO intestinal y la DAO → la tiramina no se degrada → síndrome tiramínico: HTA severa, cefalea, palpitaciones, rubor, diaforesis. Alimentos a evitar: quesos maduros, vino tinto, embutidos fermentados, pickles." },
+  { q:"¿Cuándo está indicada la Dexametasona en TB?", a:"En TB meníngea: dexametasona IV (0.15 mg/kg c/6h × 4 días, luego reducir) antes o con el primer día de ATB → reduce mortalidad y sordera. En TB pericárdica: prednisona oral → reduce pericarditis constrictiva. No se indica rutinariamente en TB pulmonar." },
+  { q:"¿Cuál es la diferencia entre fracaso terapéutico y recaída en TB?", a:"Fracaso terapéutico: cultivo de esputo positivo al 5° mes o después bajo tratamiento supervisado (el bacilo nunca se negativizó = resistencia o mala adherencia). Recaída: el paciente se curó (cultivo negativo al finalizar) pero meses/años después vuelve a tener cultivo positivo." },
+  { q:"¿Cuál es el esquema de tratamiento de TB latente en Argentina para un paciente HIV+ con PPD ≥5mm?", a:"INH 5 mg/kg/día (máx 300 mg) × 9 meses + piridoxina 25 mg/día. Alternativas: RIF × 4 meses, o RIF+INH × 3 meses (esquema corto). Siempre descartar TB activa antes de iniciar profilaxis." }
+];
+
+let idx=0, order=[...Array(cards.length).keys()], flipped=false;
+
+function render(){
+  const c=cards[order[idx]];
+  document.getElementById('fcQuestion').textContent=c.q;
+  document.getElementById('fcAnswer').textContent=c.a;
+  document.getElementById('fcCounter').textContent=`${idx+1} / ${cards.length}`;
+  document.getElementById('fcBar').style.width=`${((idx+1)/cards.length)*100}%`;
+  document.getElementById('flashcard').classList.remove('flipped');
+  flipped=false;
+}
+function flipCard(){
+  flipped=!flipped;
+  document.getElementById('flashcard').classList.toggle('flipped',flipped);
+}
+function nextCard(){ if(idx<cards.length-1){idx++;render();} }
+function prevCard(){ if(idx>0){idx--;render();} }
+function shuffleCards(){
+  for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
+  idx=0;render();
+}
+function resetCards(){ order=[...Array(cards.length).keys()];idx=0;render(); }
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowDown') nextCard();
+  else if(e.key==='ArrowLeft'||e.key==='ArrowUp') prevCard();
+  else if(e.key===' '){e.preventDefault();flipCard();}
+});
+render();
+</script>
+</body>
+</html>
